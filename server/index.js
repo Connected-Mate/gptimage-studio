@@ -5,6 +5,8 @@ import "./crash-log-install.js";
 import { addProbe, logDir, logWarning } from "./crash-log.js";
 import { noteAlive, startSession } from "./exit-record.js";
 import { loadSavedSizes, saveSavedSizes } from "./saved-sizes.js";
+import { createBoard, deleteBoard, getBoard, listBoards, renameBoard, saveBoard } from "./boards.js";
+import { createSheet, deleteSheet, getSheet, listSheets, renameSheet, saveSheet } from "./sheets.js";
 import express from "express";
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -17,7 +19,7 @@ import { promisify } from "node:util";
 import { printBanner } from './banner.js';
 import { releaseStatus, requestRestart, saveUpdatePrefs, startReleaseUpdate, warmReleaseCheck } from './updater.js';
 import { PORT_IN_USE_CODE, removeForeignLaunchers } from './release-swap.js';
-import { allowLanActions, lan, lanListening, saveLanSetting, demoMode, comfy, comfyRecentlyUnreachable, inDotFolder, localOutputFile, outputMediaPattern, comfyOutputDir, comfyUrl, host, noteComfyFetchError, noteComfyReachable, noteComfySilent, isComfyTimeout, normalizeComfyUrl, optionsFor, port, root, setComfyFolderPaths, setComfyOutputDir, setComfyUrl, requestedPort, setListeningPort } from './comfy.js';
+import { allowLanActions, lan, lanListening, saveLanSetting, demoMode, gptMode, comfy, comfyRecentlyUnreachable, inDotFolder, localOutputFile, outputMediaPattern, comfyOutputDir, comfyUrl, host, noteComfyFetchError, noteComfyReachable, noteComfySilent, isComfyTimeout, normalizeComfyUrl, optionsFor, port, root, setComfyFolderPaths, setComfyOutputDir, setComfyUrl, requestedPort, setListeningPort } from './comfy.js';
 import { canAdmin, clientOf, deviceSession, studioPasswordSet } from './access.js';
 import { limitedCheck, registerAccessRoutes } from './access-routes.js';
 import { requestGuard } from './request-guard.js';
@@ -40,7 +42,9 @@ import { forgetItemVideoPreviews, forgetPrivateVideoPreviews, getComfyVideoPoste
 import { sendMediaBuffer } from './media-response.js';
 import { civitaiPrefs, saveCivitaiPrefs } from './civitai.js';
 import { emptyTrash, restoreTrash, scheduleTrashPurge, trashGalleryItems, trashSummary } from './gallery-trash.js';
-import { jobs, queueClearsAt, runJob, runMockJob, setTerminalJob } from './jobs.js';
+import { jobs, queueClearsAt, runGptJob, runJob, runMockJob, setTerminalJob } from './jobs.js';
+import { codexReady } from './gptimage.js';
+import { startGptRecovery } from './gpt-recover.js';
 import { cancelPrompt, cancelPrompts } from './comfy-queue.js';
 import { loraInfos } from './lora-info.js';
 import { hfEndpoint, hfTokenStatus, saveHfToken } from './hf-access.js';
@@ -61,7 +65,7 @@ import { adoptHiddenRuns, forgetHiddenRunKeys, settleHiddenRuns, withoutHiddenRu
 import { sendGalleryExport } from './gallery-export.js';
 import { applyLoraOps, clearLoraState, loadLoraLibrary, loadLoraStack, saveLoraLibrary, saveLoraStack } from './lora-stacks.js';
 import { inpaintInputNames, prepareInpaint } from './inpaint.js';
-import { deleteUploadedReference, listReferenceAssets, readMultipartImage, readUploadedReference, referenceAssetFromGallery, saveUploadedReference, stageReferenceAssets } from './reference-assets.js';
+import { bytesForReference, deleteUploadedReference, listReferenceAssets, readMultipartImage, readUploadedReference, referenceAssetFromGallery, saveUploadedReference, stageReferenceAssets } from './reference-assets.js';
 import { nodePack, nodePacks } from './node-packs.js';
 import { beginComfyRestart, comfyRestartStartedAt, comfyRestarting, finishComfyRestart, lastComfyRestart, noteComfyRestart } from './comfy-restart.js';
 import { failedPacks, loadedPacks, logTextFromRaw, packLabel, restartChanges } from './restart-insights.js';
@@ -711,6 +715,12 @@ function adoptFoundComfy(found) {
 let lastComfyAnswer = { url: "", version: "", device: "" };
 
 app.get("/api/comfy/status", async function comfyStatus(req, res) {
+  // GPT Image: the "server" is the ChatGPT sign-in Codex holds; there is no ComfyUI to ask.
+  if (gptMode) {
+    const ready = codexReady();
+    res.json({ connected: ready, engine: "gptimage", url: "chatgpt", latencyMs: 0, version: "GPT Image", device: "ChatGPT subscription", ...(ready ? {} : { error: "Signed out of ChatGPT: run codex login" }) });
+    return;
+  }
   const startedAt = performance.now();
   const sentAt = Date.now();
   const controller = new AbortController();
@@ -1048,6 +1058,104 @@ app.put("/api/sizes", (req, res) => {
   }
 });
 
+// Whiteboards (boards.js): pictures and prompt nodes linked on a canvas, the same on every device.
+const boardError = (res, error) => res.status(error.status || 400).json({ ok: false, error: error.message, ...(error.board ? { board: error.board } : {}) });
+
+app.get("/api/boards", (_req, res) => {
+  res.json({ ok: true, boards: listBoards() });
+});
+
+app.post("/api/boards", (req, res) => {
+  if (!requireLocal(req, res)) return;
+  try {
+    res.status(201).json({ ok: true, board: createBoard({ name: req.body?.name }) });
+  } catch (error) {
+    boardError(res, error);
+  }
+});
+
+app.get("/api/boards/:id", (req, res) => {
+  const board = getBoard(req.params.id);
+  if (!board) return res.status(404).json({ ok: false, error: "That board is gone. It may have been deleted on another device." });
+  res.json({ ok: true, board });
+});
+
+app.put("/api/boards/:id", (req, res) => {
+  if (!requireLocal(req, res)) return;
+  try {
+    res.json({ ok: true, board: saveBoard(req.params.id, req.body?.board, req.body?.baseRevision) });
+  } catch (error) {
+    boardError(res, error);
+  }
+});
+
+app.patch("/api/boards/:id", (req, res) => {
+  if (!requireLocal(req, res)) return;
+  try {
+    res.json({ ok: true, board: renameBoard(req.params.id, req.body?.name) });
+  } catch (error) {
+    boardError(res, error);
+  }
+});
+
+app.delete("/api/boards/:id", (req, res) => {
+  if (!requireLocal(req, res)) return;
+  try {
+    res.json(deleteBoard(req.params.id));
+  } catch (error) {
+    boardError(res, error);
+  }
+});
+
+// Sticker sheets (sheets.js): pictures laid out on paper in millimetres, exported as a PDF in the browser.
+const sheetError = (res, error) => res.status(error.status || 400).json({ ok: false, error: error.message, ...(error.sheet ? { sheet: error.sheet } : {}) });
+
+app.get("/api/sheets", (_req, res) => {
+  res.json({ ok: true, sheets: listSheets() });
+});
+
+app.post("/api/sheets", (req, res) => {
+  if (!requireLocal(req, res)) return;
+  try {
+    res.status(201).json({ ok: true, sheet: createSheet({ name: req.body?.name }) });
+  } catch (error) {
+    sheetError(res, error);
+  }
+});
+
+app.get("/api/sheets/:id", (req, res) => {
+  const sheet = getSheet(req.params.id);
+  if (!sheet) return res.status(404).json({ ok: false, error: "That sheet is gone. It may have been deleted on another device." });
+  res.json({ ok: true, sheet });
+});
+
+app.put("/api/sheets/:id", (req, res) => {
+  if (!requireLocal(req, res)) return;
+  try {
+    res.json({ ok: true, sheet: saveSheet(req.params.id, req.body?.sheet, req.body?.baseRevision) });
+  } catch (error) {
+    sheetError(res, error);
+  }
+});
+
+app.patch("/api/sheets/:id", (req, res) => {
+  if (!requireLocal(req, res)) return;
+  try {
+    res.json({ ok: true, sheet: renameSheet(req.params.id, req.body?.name) });
+  } catch (error) {
+    sheetError(res, error);
+  }
+});
+
+app.delete("/api/sheets/:id", (req, res) => {
+  if (!requireLocal(req, res)) return;
+  try {
+    res.json(deleteSheet(req.params.id));
+  } catch (error) {
+    sheetError(res, error);
+  }
+});
+
 app.post("/api/workflows/import/preview", async (req, res) => {
   if (!requireAdmin(req, res)) return;
   try {
@@ -1358,9 +1466,11 @@ app.put("/api/loras/:workflowId", (req, res) => {
 app.get("/api/gallery/export", (req, res) => {
   const date = new Date().toISOString().slice(0, 10);
   res.setHeader("Content-Type", "application/zip");
-  res.setHeader("Content-Disposition", `attachment; filename="heiss-ui-gallery-${date}.zip"`);
+  // ?favorites=1: only the starred pictures, in one "HEISS favorites" folder.
+  const favoritesOnly = req.query.favorites === "1";
+  res.setHeader("Content-Disposition", `attachment; filename="${favoritesOnly ? "heiss-favorites" : "heiss-ui-gallery"}-${date}.zip"`);
   res.setHeader("Cache-Control", "private, no-store, max-age=0");
-  sendGalleryExport(res, []);
+  sendGalleryExport(res, [], { favoritesOnly });
 });
 
 app.post("/api/gallery/recover", async (req, res) => {
@@ -1641,7 +1751,7 @@ app.post("/api/generate", async (req, res) => {
   let isMockJob = false;
   let context = null;
   try {
-    context = await loadComfyContext();
+    if (!gptMode) context = await loadComfyContext();
   } catch (error) {
     // Placeholder generations are only for agent and UI testing without a GPU.
     if (!demoMode) {
@@ -1679,6 +1789,29 @@ app.post("/api/generate", async (req, res) => {
       startImageId: String(req.body?.startImageId || ""),
       startImageName: String(req.body?.startImageName || "")
     };
+  }
+  // GPT Image: every attached reference goes to the agent as a file, read now so a gone one fails before the run.
+  let gptReferences = [];
+  if (gptMode) {
+    if (body.kind !== "image") {
+      res.status(400).json({ ok: false, error: "GPT Image makes pictures only." });
+      return;
+    }
+    if (!codexReady()) {
+      res.status(503).json({ ok: false, error: "Sign in to ChatGPT first: run `codex login` in a terminal, then try again." });
+      return;
+    }
+    const ids = [...new Set([...(req.body?.referenceAssets || []).map((item) => String(item?.assetId || "")), String(req.body?.startImageId || "")].filter(Boolean))].slice(0, 8);
+    try {
+      gptReferences = [];
+      for (const assetId of ids) gptReferences.push(await bytesForReference(req, assetId));
+    } catch (error) {
+      res.status(400).json({ ok: false, error: error.message });
+      return;
+    }
+    body.referenceAssets = ids.map((assetId, index) => ({ slot: "reference", assetId, name: gptReferences[index]?.name || "" }));
+    body.startImageId = ids[0] || "";
+    body.startImageName = gptReferences[0]?.name || "";
   }
   // What is made from a Hidden image stays hidden, wherever it was asked for.
   const fromHidden = [...(req.body?.referenceAssets || []).map((item) => item?.assetId), req.body?.startImageId].some((id) => String(id || "").startsWith("vault:"));
@@ -1775,7 +1908,12 @@ app.post("/api/generate", async (req, res) => {
   setGallery(dedupeGallery([...items, ...gallery]).slice(0, galleryLimit));
   jobs.set(id, { status: "queued", kind: body.kind, prompt: body.prompt, outputs: [], items, startedAt: body.startedAt, privateVault: body.privateVault, vaultKey: body.privateVault ? requestKey : null });
   res.json({ jobId: id, items, hidden: body.privateVault, revision: galleryRevisionValue(), ...(inpaintSkipped ? { notice: "Nothing painted showed up in the mask, so this ran as a normal edit of the whole picture." } : {}) });
-  if (isMockJob) {
+  if (gptMode) {
+    setTimeout(() => runGptJob(id, body, gptReferences).catch((error) => {
+      setTerminalJob(id, { status: "error", error: error.message });
+      updateGalleryJob(id, { status: "error", filename: error.message });
+    }), 0);
+  } else if (isMockJob) {
     setTimeout(() => runMockJob(id, body), 0);
   } else {
     setTimeout(() => runJob(id, body, { prepare: body.autoUpscale ? (graph) => smartUpscalePrepare(graph, body) : null }).catch(() => null), 0);
@@ -1961,7 +2099,9 @@ app.get("/api/jobs/:id", (req, res) => {
     res.json({ status: safeJob.status, privateVault: true });
     return;
   }
-  res.json({ ...safeJob, items: revealGalleryItemsForRequest(safeJob.items || []) });
+  // Runs that only tick their gallery tile (GPT Image) say how far along they are here too, for the whiteboard.
+  const progress = safeJob.progress || (["queued", "running"].includes(safeJob.status) ? gallery.find((item) => item.jobId === req.params.id && item.progress)?.progress : undefined);
+  res.json({ ...safeJob, ...(progress ? { progress } : {}), items: revealGalleryItemsForRequest(safeJob.items || []) });
 });
 
 app.post("/api/jobs/:id/cancel", async (req, res) => {
@@ -1974,6 +2114,7 @@ app.post("/api/jobs/:id/cancel", async (req, res) => {
     return;
   }
   jobs.set(req.params.id, { ...job, status: "canceling" });
+  job.abort?.();
   // Its pictures are saved and only Smart upscale is left: they stay, and runJob delivers them.
   if (!job.keepsPicture) updateGalleryJob(req.params.id, { status: "canceled" });
   // Without a prompt id yet, runJob takes it back out of ComfyUI as soon as /prompt answers.
@@ -2067,6 +2208,7 @@ function cancelOwnJobs() {
   for (const [id, job] of jobs) {
     if (job.status === "queued" || job.status === "running" || job.status === "canceling") {
       if (job.promptId) promptIds.push(job.promptId);
+      job.abort?.();
       // Only upscaling now: its pictures stay, and runJob delivers them once ComfyUI lets go.
       if (job.keepsPicture) {
         jobs.set(id, { ...job, status: "canceling" });
@@ -2497,6 +2639,8 @@ startServers(app, {
       const found = answering || demoMode ? "" : await findComfy({ current: comfyUrl });
       if (!(found && adoptFoundComfy(found)) && !answering && !demoMode) console.log(`    ComfyUI isn’t answering at ${comfyUrl} yet. The studio connects once it starts.\n`);
     }).catch(() => {});
+    // GPT Image: pictures a stopped server never saved come back into the gallery.
+    if (gptMode) startGptRecovery();
     // Tells scripts/start.mjs this version runs, so a fresh update is kept, and where to open it.
     process.send?.({ type: "ready", version: appVersion, url: `http://${shownHost}:${pagePort}` });
   }

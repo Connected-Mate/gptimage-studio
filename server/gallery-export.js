@@ -70,7 +70,7 @@ function zipEnd(count, centralSize, centralOffset) {
  * gallery file is read only when its turn comes, so exporting a gallery of
  * tens of thousands never holds more than one file in memory.
  */
-function archiveEntries(privateAssets, includeGallery = true) {
+function archiveEntries(privateAssets, includeGallery = true, { favoritesOnly = false } = {}) {
   const entries = [];
   const names = new Set();
   const add = (folder, item, source) => {
@@ -88,11 +88,12 @@ function archiveEntries(privateAssets, includeGallery = true) {
   const base = comfyOutputDir ? path.resolve(comfyOutputDir) : "";
   for (const item of includeGallery ? filterVisibleGallery(gallery) : []) {
     if (item.status !== "done" || !base) continue;
+    if (favoritesOnly && !item.favorite) continue;
     const file = outputFileCandidates(item).map((candidate) => path.resolve(candidate)).find((resolved) => {
       if (!isInside(base, resolved, { orSame: true })) return false;
       try { return fs.statSync(resolved).isFile(); } catch { return false; }
     });
-    if (file) add("gallery", item, { file });
+    if (file) add(favoritesOnly ? "HEISS favorites" : "gallery", item, { file });
   }
   for (const asset of privateAssets) add(includeGallery ? "private" : "hidden", asset.item, { buffer: asset.buffer });
   return entries;
@@ -116,7 +117,7 @@ async function measure(file) {
  * browser takes it. The header comes first and needs the CRC, so a file too
  * big to hold is read twice, the second time usually from the system's cache.
  */
-export async function sendGalleryExport(res, privateAssets = [], { gallery: includeGallery = true } = {}) {
+export async function sendGalleryExport(res, privateAssets = [], { gallery: includeGallery = true, favoritesOnly = false } = {}) {
   let closed = false;
   res.on("close", () => { closed = true; });
   const write = (chunk) => new Promise((resolve) => {
@@ -128,7 +129,7 @@ export async function sendGalleryExport(res, privateAssets = [], { gallery: incl
   try {
     const central = [];
     let offset = 0;
-    for (const entry of archiveEntries(privateAssets, includeGallery)) {
+    for (const entry of archiveEntries(privateAssets, includeGallery, { favoritesOnly })) {
       if (closed) return;
       // Most files are read once, into memory, and checked from that copy; a
       // big one (a video) is read through for its CRC and then streamed. A file

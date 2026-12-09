@@ -22,9 +22,10 @@ import { signingConfigured, verifyReleaseSignature } from "./release-signing.js"
 import { RESTART_CODE, checkStaged, clearStaging, readPending, takeResult, updateDir, writePending } from "./release-swap.js";
 
 const execFileAsync = promisify(execFile);
-export const releasesUrl = "https://github.com/tristmeister/HEISS-UI/releases";
+export const releasesUrl = "https://github.com/Connected-Mate/gptimage-studio/releases";
+// Updates come from this studio's own releases, never from upstream HEISS UI (it would replace the GPT Image engine).
 // HEISS_RELEASE_API points the updater at a test feed with the same shape.
-const latestApi = process.env.HEISS_RELEASE_API || "https://api.github.com/repos/tristmeister/HEISS-UI/releases/latest";
+const latestApi = process.env.HEISS_RELEASE_API || "https://api.github.com/repos/Connected-Mate/gptimage-studio/releases/latest";
 
 /** Newer by dotted numbers: 0.10.0 beats 0.9.9. */
 export function isNewer(candidate, current) {

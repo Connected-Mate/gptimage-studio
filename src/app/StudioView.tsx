@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNeighborPrefetch } from './useNeighborPrefetch';
 import { GridAutoplayButton } from './GridAutoplayButton';
-import { ArrowLeft, ChevronDown, CircleStop, Columns2, ChevronLeft, ChevronRight, ChevronUp, Download, Eye, EyeOff, GalleryHorizontalEnd, ImagePlus, Lock, LockKeyhole, Maximize2, Minimize2, PanelLeft, Plug, RefreshCw, RotateCcw, Settings, SlidersHorizontal, Smartphone, Square, Star, Trash2, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { ArrowLeft, ChevronDown, Sticker, Workflow, CircleStop, Columns2, ChevronLeft, ChevronRight, ChevronUp, Download, Eye, EyeOff, GalleryHorizontalEnd, ImagePlus, Lock, LockKeyhole, Maximize2, Minimize2, PanelLeft, Plug, RefreshCw, RotateCcw, Settings, SlidersHorizontal, Smartphone, Square, Star, Trash2, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { cn, nearTextLimit, settingsText, type GenerationDetailSection } from './format';
 import { GallerySkeleton, Media, Skeleton, Tip } from './components';
@@ -59,6 +59,10 @@ import type { GalleryItem } from './types';
 import type { HiddenState } from './useHidden';
 import { memoLatest } from '@/lib/memo-latest';
 
+// Loaded on first open: the canvas library stays out of the gallery's first paint.
+const Whiteboard = React.lazy(() => import('./whiteboard/Whiteboard').then((module) => ({ default: module.Whiteboard })));
+const StickerSheet = React.lazy(() => import('./sheet/Sheet').then((module) => ({ default: module.Sheet })));
+
 // App rebuilds every prop on each render (a keystroke in the prompt, a poll);
 // these skip re-rendering unless their data actually changed.
 const StableGallery = memoLatest(VirtualMasonryGallery);
@@ -96,6 +100,7 @@ const ZenStrip = memoLatest(function ZenStrip({ items, activeId, stripRef, onPoi
 });
 
 function comfyStatusLabel(status: any) {
+  if (status?.engine === "gptimage") return status.connected ? "ChatGPT connected · GPT Image on your subscription" : "Signed out of ChatGPT · run codex login in a terminal";
   if (status?.restarting) return "ComfyUI is restarting…";
   if (status?.checking) return "Checking ComfyUI…";
   if (status?.busy) return `ComfyUI is busy${status.device ? ` · ${status.device}` : ""} · slow to answer, runs carry on`;
@@ -119,10 +124,35 @@ function ComfyConnectionDot({ status, retrying, onClick }: { status: any; retryi
 
 export function StudioView({ view }: { view: Record<string, any> }) {
   const { active, applyAllSettings, applyLoras, applyAspect, aspectOptions, aspectPickerValue, aspectValue, aspectLocked, defaultAspectSize, canUseStartImage, cancelJob, cancelQueue, characterMeta, clickViewer, comfyStatus, galleryGroups, stackRuns, openRuns, setRunOpen, unstackRun, copyToClipboard, copyItemToClipboard, count, countMeta, currentProfile, customSize, deleteItem, zenGallery, formatElapsed, galleryColumnCount, galleryLoaded, galleryCrossing, galleryStageRef, generate, generateDisabled, generateDisabledReason, generationDetailEntries, goLatestZen, hasMoreGallery, height, heightMeta, isDraggingViewer, loadMoreGalleryItems, loraActiveCount, mode, model, modelProfiles, models, moveViewer, moveViewerTouch, moveZen, negative, negativeLimit, onGalleryScroll, openItem, prefs, hiddenSpace, hideItems, unhideItems, profileBadges, prompt, promptLimit, refreshComfyStatus, removeReferenceAsset, renderedGallery, resetViewer, runningCount, selectReferenceAsset, setActive, setCount, setHeight, setNegative, setPrompt, setSettings, setShowDetails, setShowGenerationSettings, setShowNegativePrompt, setSteps, setWidth, setWorkflowGalleryOpen, setZenControls, setZenGalleryOpen, setZenMode, showDetails, settings, showGenerationSettings, showNegativePrompt, showToast, sidebarControls, startViewerDrag, startViewerTouch, steps, stepsMeta, stopViewerDrag, submitZenPrompt, useOutputAsStartImage, viewerDragEndRef, viewerDragRef, viewerPan, viewerZoom, wheelViewer, width, widthMeta, workflowGalleryOpen, zenControls, zenDisplayItem, zenGalleryOpen, zenItem, zenPromptRef, zenStripRef, dragViewer, dragZenStrip, endViewerTouch, selectZenItem, startZenStripDrag, stopZenStripDrag, titleFromPrompt, zoomViewer, clampText, promptRemaining, chooseModel, pickModel, modelMenu, visibleGallery, upscaleBusyIds, activateUpscale, cancelUpscale, upscaleDisplayUrl, upscaleSetup, upscaleStatus, upscaleInstall, upscaleUnavailableReason, health, setPrefs, upscaleNotices, dismissUpscaleNotice, refreshModels, refreshWorkflows, modelFolders } = view;
+  // Smart upscale runs through ComfyUI, which the GPT Image engine does without.
+  const smartUpscaleOn = prefs.smartUpscale !== false && comfyStatus?.engine !== "gptimage";
   // Smart upscale works on images, and only while it is on in Settings.
   const strayModelCount = modelFolders?.strayCount || 0;
   const canUseNegativePrompt = currentProfile?.capabilities?.negativePrompt !== false;
   const { confirmAction, referenceAssets, referenceInputs, referenceInpaint, referenceRole, retryComfyStatus, comfyRetrying, comfyReconnectedAt } = view;
+  // The whiteboard (whiteboard/Whiteboard.tsx): pictures and prompts linked on a canvas, over the studio.
+  const [whiteboardOpen, setWhiteboardOpen] = React.useState(false);
+  const whiteboardBlocked = comfyStatus?.engine !== "gptimage"
+    ? (comfyStatus?.checked || comfyStatus?.connected !== undefined ? "The whiteboard generates with GPT Image. Start HEISS Studio on the GPT Image engine to use it." : "")
+    : comfyStatus?.connected === false ? "Sign in to ChatGPT first: run codex login in a terminal, then try again." : "";
+  // The sticker sheet (sheet/Sheet.tsx): pictures on real pages, exported as a PDF for the print shop.
+  const [sheetOpen, setSheetOpen] = React.useState(false);
+  const [sheetFavorites, setSheetFavorites] = React.useState(0);
+  const openSheet = React.useCallback((withFavorites = false) => {
+    if (withFavorites) setSheetFavorites((value) => value + 1);
+    setSheetOpen(true);
+  }, []);
+  // ⌘/Ctrl + B opens and closes it from anywhere outside a dialog.
+  React.useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (!(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey || event.key.toLowerCase() !== "b") return;
+      if (document.querySelector('[role="alertdialog"], [role="dialog"]:not([data-whiteboard]):not([data-focus-trap])')) return;
+      event.preventDefault();
+      setWhiteboardOpen((value) => !value);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
   const gallerySearch = (view.gallerySearch || emptySearch) as GallerySearch;
   const setGallerySearch = view.setGallerySearch as (next: GallerySearch) => void;
   const toggleFavorite = view.toggleFavorite as (items: GalleryItem[], favorite: boolean) => void;
@@ -258,7 +288,7 @@ export function StudioView({ view }: { view: Record<string, any> }) {
   const phoneItemActions: PhoneItemActions = {
     star: (item) => toggleFavorite([item], !item.favorite),
     showToast,
-    smartUpscale: prefs.smartUpscale !== false,
+    smartUpscale: smartUpscaleOn,
     upscaleBusy: (item) => Boolean(upscaleBusyIds?.has(item.id)),
     upscale: activateUpscale,
     cancelUpscale,
@@ -450,7 +480,10 @@ export function StudioView({ view }: { view: Record<string, any> }) {
           <LockKeyhole size={16} />
         </button>
       </Tip>
-      <Tip content="Workflow Gallery"><button className="icon-button" aria-label="Workflow Gallery" onClick={() => setWorkflowGalleryOpen(true)}><GalleryHorizontalEnd size={16} /></button></Tip>
+      {/* ComfyUI workflows: nothing to pick from on the GPT Image engine. */}
+      {comfyStatus?.engine === "gptimage" ? null : <Tip content="Workflow Gallery"><button className="icon-button" aria-label="Workflow Gallery" onClick={() => setWorkflowGalleryOpen(true)}><GalleryHorizontalEnd size={16} /></button></Tip>}
+      <Tip content="Whiteboard (⌘/Ctrl + B)"><button className="icon-button" aria-label="Open the whiteboard" data-whiteboard-open onClick={() => setWhiteboardOpen(true)}><Workflow size={16} /></button></Tip>
+      <Tip content="Sticker sheet · print PDF"><button className="icon-button" aria-label="Open the sticker sheet" data-sheet-open onClick={() => openSheet()}><Sticker size={16} /></button></Tip>
       <Tip content="Settings"><button className="icon-button" aria-label="Settings" onClick={() => setSettings(true)}><Settings size={16} /></button></Tip>
       {prefs.zenMode ? (
         <Tip content="Exit zen (Esc)"><button className="icon-button" aria-label="Exit zen" onClick={() => setZenMode(false)}><Minimize2 size={16} /></button></Tip>
@@ -502,7 +535,7 @@ export function StudioView({ view }: { view: Record<string, any> }) {
               items={renderedGallery}
               openItem={openItem}
               scrollRef={galleryStageRef}
-              smartUpscale={prefs.smartUpscale !== false}
+              smartUpscale={smartUpscaleOn}
               upscaleBusyIds={upscaleBusyIds}
               onUpscale={activateUpscale}
               onCancelUpscale={cancelUpscale}
@@ -552,7 +585,7 @@ export function StudioView({ view }: { view: Record<string, any> }) {
     <HiddenActionsContext.Provider value={hiddenActions}>
     <TileLongPressContext.Provider value={phoneTiles}>
     <FavoriteContext.Provider value={toggleFavorite}>
-    <div className={cn(phone ? "phone-shell" : prefs.zenMode ? "zen-shell" : "app-shell", showNegativePrompt && canUseNegativePrompt && "negative-open", hiddenSpace && "is-hidden-space", hiddenLocked && "is-hidden-locked", !hiddenLocked && (searchOpen || searchOn) && "is-searching", passageClass)}>
+    <div inert={whiteboardOpen || sheetOpen || undefined} className={cn(phone ? "phone-shell" : prefs.zenMode ? "zen-shell" : "app-shell", showNegativePrompt && canUseNegativePrompt && "negative-open", hiddenSpace && "is-hidden-space", hiddenLocked && "is-hidden-locked", !hiddenLocked && (searchOpen || searchOn) && "is-searching", passageClass)}>
       {phone ? <RunSheet run={runSheet} onClose={() => setRunSheet(null)} openItem={openItem} onShowInGallery={showRunInGallery} /> : null}
       {phone ? (
         <PhoneShell
@@ -760,7 +793,7 @@ export function StudioView({ view }: { view: Record<string, any> }) {
           </main>
           {studioDock}
           {hiddenBar}
-          {hiddenLocked ? null : <GallerySearchBar search={gallerySearch} setSearch={setGallerySearch} count={hiddenSpace ? renderedGallery.length : view.galleryTotalApprox} open={searchOpen} setOpen={setSearchOpen} hiddenSpace={Boolean(hiddenSpace)} islandsHeight={islandsHeight} />}
+          {hiddenLocked ? null : <GallerySearchBar search={gallerySearch} setSearch={setGallerySearch} count={hiddenSpace ? renderedGallery.length : view.galleryTotalApprox} open={searchOpen} setOpen={setSearchOpen} hiddenSpace={Boolean(hiddenSpace)} islandsHeight={islandsHeight} onFavoritesToSheet={() => openSheet(true)} />}
           <Tip content="Controls"><button data-open-trigger className="zen-control-button" aria-label="Controls" aria-expanded={Boolean(zenControls)} aria-controls="studio-controls" onClick={() => setZenControls((value: boolean) => !value)}>
             <PanelLeft size={16} />
           </button></Tip>
@@ -1037,7 +1070,7 @@ export function StudioView({ view }: { view: Record<string, any> }) {
                     </Tip>
                   ) : null}
                   {canUseStartImage && active.status === "done" && active.type === "image" && active.url && !active.vaultLocked && !active.library ? <Tip content="Use as reference image"><button className="icon-button" aria-label="Use as reference image" onClick={() => useOutputAsStartImage(active)}><ImagePlus size={15} /></button></Tip> : null}
-                  {prefs.smartUpscale !== false && canUpscaleItem(active) ? (
+                  {smartUpscaleOn && canUpscaleItem(active) ? (
                     <span className="upscale-notice-anchor">
                     {upscaleNotices?.get(active.id) ? <UpscaleNoticePopover notice={upscaleNotices.get(active.id)} placement="viewer" onDismiss={() => dismissUpscaleNotice(active.id)} /> : null}
                     <ViewerUpscaleButton item={active} busy={Boolean(upscaleBusyIds?.has(active.id))} onCancel={cancelUpscale} onActivate={activateUpscale} />
@@ -1080,6 +1113,34 @@ export function StudioView({ view }: { view: Record<string, any> }) {
       {/* Portaled to <body>: inside the fixed shell it would sit under every dialog's scrim. */}
       <Toaster offset={islandsHeight ? islandsHeight + 8 : 0} />
     </div>
+    {whiteboardOpen ? (
+      <React.Suspense fallback={<div className="wb-root" data-whiteboard aria-busy="true" />}>
+        <Whiteboard
+          onClose={() => {
+            setWhiteboardOpen(false);
+            window.setTimeout(() => (document.querySelector("[data-whiteboard-open]") as HTMLElement | null)?.focus(), 0);
+          }}
+          confirmAction={confirmAction}
+          promptText={view.promptText}
+          showToast={showToast}
+          blocked={whiteboardBlocked}
+        />
+      </React.Suspense>
+    ) : null}
+    {sheetOpen ? (
+      <React.Suspense fallback={<div className="sh-root" data-sheet aria-busy="true" />}>
+        <StickerSheet
+          onClose={() => {
+            setSheetOpen(false);
+            window.setTimeout(() => (document.querySelector("[data-sheet-open]") as HTMLElement | null)?.focus(), 0);
+          }}
+          confirmAction={confirmAction}
+          promptText={view.promptText}
+          showToast={showToast}
+          favoritesRequest={sheetFavorites}
+        />
+      </React.Suspense>
+    ) : null}
     </FavoriteContext.Provider>
     </TileLongPressContext.Provider>
     </HiddenActionsContext.Provider>

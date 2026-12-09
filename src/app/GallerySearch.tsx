@@ -1,6 +1,6 @@
 import React from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Search, Star, X } from 'lucide-react';
+import { Download, Search, Star, Sticker, X } from 'lucide-react';
 import { cn } from './format';
 import { Tip } from './components';
 import { AnimatedNumber } from './AnimatedNumber';
@@ -73,9 +73,11 @@ export function GallerySearchButton({ search, open, setOpen }: Pick<SearchProps,
   );
 }
 
-export function GallerySearchBar({ search, setSearch, count, open, setOpen, hiddenSpace = false, islandsHeight = 0 }: SearchProps & {
+export function GallerySearchBar({ search, setSearch, count, open, setOpen, hiddenSpace = false, islandsHeight = 0, onFavoritesToSheet }: SearchProps & {
   /** The activity pills own the top centre; the field waits under them while they show. */
   islandsHeight?: number;
+  /** Puts every favourite on the sticker sheet (sheet/Sheet.tsx), to print. */
+  onFavoritesToSheet?: () => void;
 }) {
   const reduced = useReducedMotion();
   const inputRef = React.useRef<HTMLInputElement | null>(null);
@@ -136,6 +138,34 @@ export function GallerySearchBar({ search, setSearch, count, open, setOpen, hidd
               <span>Favorites</span>
             </button>
           </Tip>
+          {search.favorites && !hiddenSpace && !search.q.trim() && count !== 0 ? (
+            // The starred pictures as one folder, zipped: what "Favorites" shows, ready to keep or send.
+            <Tip content="Download all favorites as a folder (.zip)">
+              <a
+                className="gallery-search-fav is-download"
+                href="/api/gallery/export?favorites=1"
+                download
+                aria-label="Download all favorites as a folder"
+                onMouseDown={(event) => event.preventDefault()}
+              >
+                <Download size={14} />
+                <span>Download</span>
+              </a>
+            </Tip>
+          ) : null}
+          {search.favorites && !hiddenSpace && !search.q.trim() && count !== 0 && onFavoritesToSheet ? (
+            <Tip content="Put all favorites on a sticker sheet, to print">
+              <button
+                type="button"
+                className="gallery-search-fav is-download"
+                aria-label="Put all favorites on the sticker sheet"
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={onFavoritesToSheet}
+              >
+                <Sticker size={14} />
+              </button>
+            </Tip>
+          ) : null}
           <Tip content={active ? 'Clear search (Esc)' : 'Close (Esc)'}>
             <button type="button" className="gallery-search-close" aria-label={active ? 'Clear search' : 'Close search'} onMouseDown={(event) => event.preventDefault()} onClick={close}>
               <X size={15} />

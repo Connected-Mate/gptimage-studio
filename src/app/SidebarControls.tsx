@@ -90,11 +90,12 @@ export function PhoneAdvancedControls({ view }: { view: any }) {
   const parts = encoderSlots.length || currentProfile?.capabilities.textEncoder || showVae || currentProfile?.capabilities.weightDtype;
   return (
     <div className="phone-advanced-controls">
-      <div className="phone-seg phone-mode" role="radiogroup" aria-label="Make">
+      {/* GPT Image makes pictures only: no Image / Video choice to offer. */}
+      {models?.engine === "gptimage" ? null : <div className="phone-seg phone-mode" role="radiogroup" aria-label="Make">
         {(["image", "video"] as const).map((value) => (
           <button key={value} type="button" role="radio" aria-checked={mode === value} className={cn(mode === value && "active")} onClick={() => changeMode(value)}>{value === "image" ? <span>Image</span> : <span>Video<BetaTag /></span>}</button>
         ))}
-      </div>
+      </div>}
 
       {currentProfile ? <ModelSetup key={currentProfile.id} profile={currentProfile} showToast={showToast} onInstalled={() => { refreshModels(false); refreshWorkflows(); }} /> : null}
 
@@ -196,10 +197,10 @@ export function SidebarControls({ view }: { view: any }) {
 
   return (
     <>
-      <div className="mode-tabs" role="tablist" aria-label="Generation mode">
+      {view.models?.engine === "gptimage" ? null : <div className="mode-tabs" role="tablist" aria-label="Generation mode">
         <Tip content="Image generation"><button type="button" role="tab" aria-selected={mode === "image"} className={cn(mode === "image" && "active")} onClick={() => changeMode("image")}>Image</button></Tip>
         <Tip content="Video generation (beta)"><button type="button" role="tab" aria-selected={mode === "video"} className={cn(mode === "video" && "active")} onClick={() => changeMode("video")}>Video<BetaTag /></button></Tip>
-      </div>
+      </div>}
 
       <WorkflowPreviewCard workflow={currentWorkflow} onOpen={() => setWorkflowGalleryOpen(true)} />
 

@@ -14,6 +14,7 @@ import { keptMessage, missedUpscaleState, pairRunOutputs, runUpscaleState } from
 import { writeCivitaiParameters } from './civitai.js';
 import { markWorkflowUsed } from './workflow-catalog.js';
 import { remainingMs, RunTimer, slowSteps } from './generation-timing.js';
+import { gptViewUrl, makeImages, rememberThreads } from './gptimage.js';
 import { generationEstimate, generationWarm, recordGeneration, recordUpscale, upscaleEstimate } from './timings.js';
 import { upscaleLeftMs, upscaleWork } from './upscale-timing.js';
 
@@ -796,6 +797,82 @@ export function runMockJob(id, body) {
       }, 400);
     }
   }, 350);
+}
+
+/**
+ * A run on the GPT Image engine (gptimage.js): one agent prompt per image,
+ * progress estimated from how long an image usually takes.
+ */
+export async function runGptJob(id, body, references = []) {
+  const controller = new AbortController();
+  const job = jobs.get(id);
+  if (job) job.abort = () => controller.abort();
+  const count = Math.max(1, Math.min(8, Number(body.count || 1)));
+  // About 50 s an image, two at a time; the bar runs on that clock and stretches if ChatGPT is slower.
+  const expectedMs = 50_000 * Math.ceil(count / 2);
+  const startedAt = Date.now();
+  let endsAt = startedAt + expectedMs;
+  const progress = () => {
+    const now = Date.now();
+    if (now > endsAt - 4000) endsAt = now + 8000;
+    const value = Math.max(1, Math.min(97, Math.round(((now - startedAt) / (endsAt - startedAt)) * 100)));
+    return { value, max: 100, phase: "Drawing with ChatGPT", runStartedAt: startedAt, endsAt };
+  };
+  // The tile stays "pending" (it shows the bar and Stop); only the job itself is running.
+  if (job) jobs.set(id, { ...job, status: "running" });
+  updateGalleryJob(id, { progress: progress() }, { persist: false });
+  const ticker = setInterval(() => updateGalleryJob(id, { progress: progress() }, { persist: false }), 1000);
+  let results = [];
+  try {
+    results = await makeImages({ prompt: body.prompt, count, width: Number(body.width || 1024), height: Number(body.height || 1024), references, signal: controller.signal });
+  } finally {
+    clearInterval(ticker);
+  }
+  // Saved or stopped, these runs are settled: recovery (gpt-recover.js) leaves them alone.
+  rememberThreads(results.map((item) => item?.threadId).filter(Boolean));
+  const status = jobs.get(id)?.status;
+  if (controller.signal.aborted || status === "canceling" || status === "canceled") {
+    setTerminalJob(id, { status: "canceled" });
+    updateGalleryJob(id, { status: "canceled" });
+    return;
+  }
+  const completedAt = new Date().toISOString();
+  const outputs = results.filter((item) => item?.filename).map((item, index) => ({
+    id: `${id}-${index}`,
+    jobId: id,
+    index,
+    url: gptViewUrl(item.filename),
+    filename: item.filename,
+    type: "image",
+    status: "done",
+    completedAt,
+    elapsedMs: Date.now() - startedAt,
+    width: item.width,
+    height: item.height,
+    model: body.model || "gpt-image",
+    prompt: body.prompt,
+    negative: ""
+  }));
+  if (!outputs.length) {
+    const error = results.find((item) => item?.error)?.error || "The image couldn’t be made.";
+    setTerminalJob(id, { status: "error", error });
+    updateGalleryJob(id, { status: "error", error, filename: error });
+    return;
+  }
+  if (body.privateVault) {
+    try {
+      const { items } = await storeHiddenOutputs(jobs.get(id)?.vaultKey, outputs, body, gallery.filter((item) => item.jobId === id));
+      removeGalleryJob(id);
+      setTerminalJob(id, { status: "done", outputs: items });
+    } catch (error) {
+      setTerminalJob(id, { status: "error", error: error.message });
+      updateGalleryJob(id, { status: "error", filename: "Couldn’t save to Hidden" });
+    }
+    return;
+  }
+  replaceGalleryJob(id, outputs, body, jobs);
+  markWorkflowUsed(body.profileId || body.model || "", outputs[0]?.url || "");
+  setTerminalJob(id, { status: "done", outputs });
 }
 
 export { runJob };
