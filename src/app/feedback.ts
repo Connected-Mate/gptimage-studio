@@ -1,14 +1,13 @@
 /**
- * The feedback board on heiss-ui.vercel.app, seen from the app: open the send
- * dialog from anywhere (Settings, a failed image, the crash screen), post to
- * the board, or fall back to the board's own form with the fields filled in.
- *
- * Nothing leaves the computer until someone presses Send in that dialog, and
- * the dialog shows everything that goes with it.
+ * Feedback goes to this project's GitHub issues: the send dialog (opened from
+ * Settings, a failed image or the crash screen) opens a new issue on GitHub
+ * with the fields filled in. Nothing is posted from the app: the person reads
+ * it on GitHub and presses Submit there.
  */
 
-export const boardUrl = 'https://heiss-ui.vercel.app/board/';
-const boardApi = 'https://heiss-ui.vercel.app/api/board/';
+import { githubUrl } from './constants';
+
+export const boardUrl = `${githubUrl}/issues`;
 
 export type FeedbackKind = 'bug' | 'idea' | 'question';
 
@@ -38,35 +37,23 @@ export function subscribeFeedback(listener: Listener) {
 export type FeedbackPost = { kind: FeedbackKind; title: string; body: string; setup: string; name: string; appVersion: string };
 export type SentPost = { id: string; url: string };
 
-/**
- * Posts to the board. Sent as text/plain so the browser asks no CORS
- * preflight; the board reads it as JSON either way.
- */
-export async function sendFeedback(post: FeedbackPost, signal?: AbortSignal): Promise<SentPost> {
-  let response: Response;
-  try {
-    response = await fetch(boardApi, {
-      method: 'POST',
-      credentials: 'omit',
-      body: JSON.stringify({ action: 'create', source: 'app', type: post.kind, title: post.title, body: post.body, setup: post.setup, name: post.name, appVersion: post.appVersion }),
-      signal
-    });
-  } catch {
-    throw new Error('Can’t reach the board. Check the internet connection, or send it from the website.');
-  }
-  const data = await response.json().catch(() => ({}));
-  if (!response.ok || !data?.card?.id) throw new Error(data?.error || 'The board didn’t take it. Try again, or send it from the website.');
-  return { id: data.card.id, url: `${boardUrl}#p-${data.card.id}` };
+/** Opens the filled-in GitHub issue in a new tab. Nothing is sent from here. */
+export async function sendFeedback(post: FeedbackPost): Promise<SentPost> {
+  const url = boardComposeUrl(post);
+  // If a pop-up blocker stops it, the "Open on GitHub" button of the next step still works.
+  window.open(url, '_blank', 'noopener,noreferrer');
+  return { id: 'github', url };
 }
 
-/** The board's own form with the fields filled in, for when posting from here fails. */
+/** A new GitHub issue with the fields filled in. */
 export function boardComposeUrl(post: Pick<FeedbackPost, 'kind' | 'title' | 'body' | 'setup'>) {
-  const params = new URLSearchParams({ new: post.kind });
-  if (post.title) params.set('title', post.title.slice(0, 120));
+  const kindLabel = { bug: 'Bug', idea: 'Idea', question: 'Question' }[post.kind];
+  const params = new URLSearchParams({ title: `${kindLabel}: ${post.title}`.slice(0, 120) });
   // Keep the link a length every browser opens.
-  if (post.body) params.set('body', post.body.slice(0, 2500));
-  if (post.setup) params.set('setup', post.setup.slice(0, 1200));
-  return `${boardUrl}?${params}`;
+  const setup = post.setup ? '**Setup**\n\n```\n' + post.setup.slice(0, 1200) + '\n```' : '';
+  const body = [post.body.slice(0, 2500), setup].filter(Boolean).join('\n\n');
+  if (body) params.set('body', body);
+  return `${boardUrl}/new?${params}`;
 }
 
 /** The HEISS UI version from the diagnostics' first line. */

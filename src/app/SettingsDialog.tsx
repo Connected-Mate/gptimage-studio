@@ -5,8 +5,7 @@ import { CopyIcon, useCopyFeedback } from './CopyFeedback';
 import { useAtComputer, usePhone, useThisComputer } from './device';
 import type { ConfirmAction } from './useConfirmation';
 import { ArrowUpRight, Check, RotateCw, Download, ExternalLink, FolderOpen, FolderSearch, ScanSearch, Puzzle, Boxes, Github, Globe, Info, LifeBuoy, LockKeyhole, MessageSquarePlus, Plug, Plus, RefreshCw, Scale, ScrollText, SlidersHorizontal, Wand2, Library } from 'lucide-react';
-import { discordUrl, features, githubUrl } from './constants';
-import { DiscordIcon } from './DiscordIcon';
+import { features, githubUrl } from './constants';
 import { cn } from './format';
 import { BetaTag, NumberPicker, Skeleton, StudioSelect, Tip } from './components';
 import { Modal } from './Modal';
@@ -800,13 +799,9 @@ export function SettingsDialog({ view, open, section, onSectionChange, onClose, 
             </button>
           );
         })}
-        <a className="set-nav-discord" href={discordUrl} target="_blank" rel="noreferrer">
-          <DiscordIcon size={13} />
-          <span>Join the Discord</span>
-        </a>
         <button type="button" className="set-nav-feedback" onClick={() => openFeedback({ from: 'settings' })}>
           <strong>Idea or bug?</strong>
-          <span>Send it to the board</span>
+          <span>Tell us on GitHub</span>
         </button>
       </nav>
 
@@ -1137,23 +1132,14 @@ export function SettingsDialog({ view, open, section, onSectionChange, onClose, 
               <div className="feedback-hero-copy">
                 <span className="feedback-hero-eyebrow">Feedback</span>
                 <strong>Make GPT Image Studio better.</strong>
-                <p>Report a bug or suggest an idea on the public board.</p>
+                <p>Report a bug or suggest an idea on GitHub.</p>
                 <div className="feedback-hero-actions">
                   <button type="button" className="feedback-hero-post" onClick={() => openFeedback({ from: 'settings' })}>
                     New post <span><Plus size={14} strokeWidth={2.4} /></span>
                   </button>
-                  <a className="feedback-hero-link" href={boardUrl} target="_blank" rel="noreferrer">View board <ArrowUpRight size={14} /></a>
+                  <a className="feedback-hero-link" href={boardUrl} target="_blank" rel="noreferrer">View issues <ArrowUpRight size={14} /></a>
                 </div>
               </div>
-              <a className="feedback-hero-stage" href={boardUrl} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
-                <span className="feedback-hero-sheet" />
-                <span className="feedback-hero-sheet" />
-                <span className="feedback-hero-sheet" />
-                <span className="feedback-hero-sheet" />
-                <span className="feedback-hero-window">
-                  <img src="/feedback-board.webp" alt="" width={1120} height={749} loading="lazy" decoding="async" draggable={false} />
-                </span>
-              </a>
               <p className="feedback-hero-fine">Posts never include prompts, images or file names.</p>
             </section>
 
@@ -1162,9 +1148,8 @@ export function SettingsDialog({ view, open, section, onSectionChange, onClose, 
             <Group title="Links">
               <div className="about-links">
                 <a href={githubUrl} target="_blank" rel="noreferrer"><Github size={15} /><span>Source on GitHub</span><ExternalLink size={12} /></a>
-                <a href={boardUrl} target="_blank" rel="noreferrer"><MessageSquarePlus size={15} /><span>Feedback board</span><ExternalLink size={12} /></a>
-                <a href={discordUrl} target="_blank" rel="noreferrer"><DiscordIcon size={15} /><span>Discord</span><ExternalLink size={12} /></a>
-                <a href="https://heiss-ui.vercel.app/" target="_blank" rel="noreferrer"><Globe size={15} /><span>Website</span><ExternalLink size={12} /></a>
+                <a href={boardUrl} target="_blank" rel="noreferrer"><MessageSquarePlus size={15} /><span>Issues</span><ExternalLink size={12} /></a>
+                <a href="https://connected-mate.github.io/gptimage-studio/" target="_blank" rel="noreferrer"><Globe size={15} /><span>Website</span><ExternalLink size={12} /></a>
                 <a href={`${githubUrl}/blob/main/LICENSE`} target="_blank" rel="noreferrer"><Scale size={15} /><span>MIT license</span><ExternalLink size={12} /></a>
                 <a href={`${githubUrl}/blob/main/CHANGELOG.md`} target="_blank" rel="noreferrer"><ScrollText size={15} /><span>Changelog</span><ExternalLink size={12} /></a>
               </div>

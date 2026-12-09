@@ -97,12 +97,12 @@ function FeedbackDialog({ draft, onClose }: { draft: FeedbackDraft | null; onClo
         size="form"
         className="feedback-modal"
         icon={<span className="feedback-done-icon"><Check size={18} strokeWidth={2.5} /></span>}
-        title="Sent. Thank you!"
-        description={kind === 'question' ? 'Answers show up on the board, under your question.' : 'It’s on the board. Upvotes, replies and status updates show up there.'}
+        title="Opened on GitHub"
+        description="Check it in the new tab and press Submit new issue to post it. Replies show up there."
         footer={
           <>
             <button type="button" className="btn is-ghost" onClick={onClose}>Done</button>
-            <a className="btn is-primary" href={sent.url} target="_blank" rel="noreferrer"><ArrowUpRight size={14} /> Open on the board</a>
+            <a className="btn is-primary" href={sent.url} target="_blank" rel="noreferrer"><ArrowUpRight size={14} /> Open on GitHub</a>
           </>
         }
       />
@@ -118,10 +118,10 @@ function FeedbackDialog({ draft, onClose }: { draft: FeedbackDraft | null; onClo
       className="feedback-modal"
       initialFocus={draft?.title ? bodyRef : titleRef}
       title={draft?.from === 'crash' ? 'Report what broke' : COPY[kind].heading}
-      description={<>Goes to the public <a href={boardUrl} target="_blank" rel="noreferrer">feedback board</a>, where anyone can upvote and reply. No account needed.</>}
+      description={<>Opens a new issue on <a href={boardUrl} target="_blank" rel="noreferrer">GitHub</a>, filled in. You post it there with your GitHub account.</>}
       footer={
         <>
-          {error ? <a className="btn is-ghost feedback-web" href={boardComposeUrl(post)} target="_blank" rel="noreferrer"><ArrowUpRight size={14} /> Send from the website</a> : null}
+          {error ? <a className="btn is-ghost feedback-web" href={boardComposeUrl(post)} target="_blank" rel="noreferrer"><ArrowUpRight size={14} /> Open on GitHub</a> : null}
           <button type="button" className="btn is-ghost" onClick={onClose} disabled={busy}>Cancel</button>
           <button type="button" className="btn is-primary" onClick={send} disabled={busy}>{busy ? 'Sending…' : error ? 'Try again' : COPY[kind].send}</button>
         </>
