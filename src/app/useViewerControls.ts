@@ -103,6 +103,8 @@ export function useViewerControls(view: any) {
     if (setStartImageId) setStartImageId(item.startImageId || item.referenceImage || "");
     setStartImageName(item.referenceImageName || String(itemSettings.referenceImageName || ""));
     setCustomSize(!matchingAspects.some((option: { w: number; h: number }) => option.w === Number(item.width) && option.h === Number(item.height)));
+    // GPT Image keeps its own copy of every picture a run was given: they go back into the prompt bar too.
+    if (item.model === "gpt-image" && view.restoreReferences) view.restoreReferences(Array.isArray(itemSettings.referenceAssets) ? itemSettings.referenceAssets : []);
     const message = matchingProfile ? "Settings applied." : "Settings applied. Its model isn’t installed, so the current model stays.";
     toast(message, {
       duration: 8000,

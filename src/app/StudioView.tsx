@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { cn, nearTextLimit, settingsText, type GenerationDetailSection } from './format';
 import { GallerySkeleton, Media, Skeleton, Tip } from './components';
 import { PromptIdeas } from './PromptIdeas';
+import { presetPrompts, withPreset } from './presetPrompts';
 import { useHorizontalWheel, useWheelRef } from './wheel';
 import { AnimatedNumber } from './AnimatedNumber';
 import { GenerationMedia, GenerationPreviewMode } from './GenerationPreview';
@@ -133,7 +134,7 @@ export function StudioView({ view }: { view: Record<string, any> }) {
   // The whiteboard (whiteboard/Whiteboard.tsx): pictures and prompts linked on a canvas, over the studio.
   const [whiteboardOpen, setWhiteboardOpen] = React.useState(false);
   const whiteboardBlocked = comfyStatus?.engine !== "gptimage"
-    ? (comfyStatus?.checked || comfyStatus?.connected !== undefined ? "The whiteboard generates with GPT Image. Start HEISS Studio on the GPT Image engine to use it." : "")
+    ? (comfyStatus?.checked || comfyStatus?.connected !== undefined ? "The whiteboard generates with GPT Image. Start GPT Image Studio on the GPT Image engine to use it." : "")
     : comfyStatus?.connected === false ? "Sign in to ChatGPT first: run codex login in a terminal, then try again." : "";
   // The sticker sheet (sheet/Sheet.tsx): pictures on real pages, exported as a PDF for the print shop.
   const [sheetOpen, setSheetOpen] = React.useState(false);
@@ -308,7 +309,11 @@ export function StudioView({ view }: { view: Record<string, any> }) {
   const comfyOffline = comfyStatus && !comfyStatus.connected && !comfyStatus.checking;
   // Prompts to start from, above the prompt box, until the first image or the first word.
   const showIdeas = galleryLoaded && !renderedGallery.length && !searchOn && !hiddenSpace && !phone && !comfyOffline && Boolean(currentProfile) && !prompt.trim() && !historyOpen;
-  const promptIdeas = showIdeas ? <PromptIdeas prompts={view.starterPrompts} onPick={view.fillPrompt} onSurprise={view.surprise} /> : null;
+  // GPT Image presets (presetPrompts.ts) take the same place while reference images are in the bar, typed words or not.
+  const showPresets = galleryLoaded && currentProfile?.family === "gptimage" && (referenceAssets || []).length > 0 && !searchOn && !hiddenSpace && !phone && !historyOpen;
+  const promptIdeas = showPresets
+    ? <PromptIdeas prompts={presetPrompts.map((item) => item.text)} labels={presetPrompts.map((item) => item.label)} label="Presets for the reference images" onPick={(_text, index) => { const preset = presetPrompts[index]; view.fillPrompt(withPreset(prompt, preset)); if (preset.count) setCount(preset.count); }} />
+    : showIdeas ? <PromptIdeas prompts={view.starterPrompts} onPick={view.fillPrompt} onSurprise={view.surprise} /> : null;
   // Back closes the viewer and the workflow gallery rather than leaving the app.
   useHistoryDismiss(Boolean(active), () => setActive(null));
   const viewerRef = React.useRef<HTMLDivElement | null>(null);
@@ -644,7 +649,7 @@ export function StudioView({ view }: { view: Record<string, any> }) {
               </div>
             ) : (
               <div className="zen-empty">
-                <img src="/heiss-mark-white.svg" alt="HEISS UI" />
+                <img src="/heiss-mark-white.svg" alt="GPT Image Studio" />
               </div>
             )}
             {hiddenLockScreen}
@@ -793,7 +798,7 @@ export function StudioView({ view }: { view: Record<string, any> }) {
           </main>
           {studioDock}
           {hiddenBar}
-          {hiddenLocked ? null : <GallerySearchBar search={gallerySearch} setSearch={setGallerySearch} count={hiddenSpace ? renderedGallery.length : view.galleryTotalApprox} open={searchOpen} setOpen={setSearchOpen} hiddenSpace={Boolean(hiddenSpace)} islandsHeight={islandsHeight} onFavoritesToSheet={() => openSheet(true)} />}
+          {hiddenLocked ? null : <GallerySearchBar search={gallerySearch} setSearch={setGallerySearch} count={hiddenSpace ? renderedGallery.length : view.galleryTotalApprox} open={searchOpen} setOpen={setSearchOpen} hiddenSpace={Boolean(hiddenSpace)} islandsHeight={islandsHeight} onFavoritesToSheet={() => openSheet(true)} claudeCode={Boolean(comfyStatus?.gptimageLinked)} />}
           <Tip content="Controls"><button data-open-trigger className="zen-control-button" aria-label="Controls" aria-expanded={Boolean(zenControls)} aria-controls="studio-controls" onClick={() => setZenControls((value: boolean) => !value)}>
             <PanelLeft size={16} />
           </button></Tip>

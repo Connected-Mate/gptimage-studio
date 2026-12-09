@@ -244,7 +244,7 @@ export function useGalleryStore({ mode, showFailedItems, space = "gallery", onLo
     const current = searchRef.current;
     if (hidden || !searchActive(current)) return "";
     const q = current.q.trim();
-    return `${q ? `&q=${encodeURIComponent(q)}` : ""}${current.favorites ? "&favorites=1" : ""}`;
+    return `${q ? `&q=${encodeURIComponent(q)}` : ""}${current.favorites ? "&favorites=1" : ""}${current.claudeCode ? "&from=claude-code" : ""}`;
   };
   // A slower answer to an earlier search must not replace a newer one.
   const loadSeq = useRef(0);
@@ -280,7 +280,7 @@ export function useGalleryStore({ mode, showFailedItems, space = "gallery", onLo
   }, [hidden, includeFailed, mode, onLocked, space]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // A new search (or leaving one) reloads the first page; typing waits a beat.
-  const searchKey = hidden || !searchActive(search) ? "" : `${search.q.trim()}\n${search.favorites}`;
+  const searchKey = hidden || !searchActive(search) ? "" : `${search.q.trim()}\n${search.favorites}${search.claudeCode ? ":claude-code" : ""}`;
   const loadRef = useRef(loadGallery);
   loadRef.current = loadGallery;
   const lastSearchKey = useRef(searchKey);

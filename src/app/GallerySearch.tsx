@@ -1,6 +1,6 @@
 import React from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { Download, Search, Star, Sticker, X } from 'lucide-react';
+import { Download, Search, Star, Sticker, Terminal, X } from 'lucide-react';
 import { cn } from './format';
 import { Tip } from './components';
 import { AnimatedNumber } from './AnimatedNumber';
@@ -73,7 +73,9 @@ export function GallerySearchButton({ search, open, setOpen }: Pick<SearchProps,
   );
 }
 
-export function GallerySearchBar({ search, setSearch, count, open, setOpen, hiddenSpace = false, islandsHeight = 0, onFavoritesToSheet }: SearchProps & {
+export function GallerySearchBar({ search, setSearch, count, open, setOpen, hiddenSpace = false, islandsHeight = 0, onFavoritesToSheet, claudeCode = false }: SearchProps & {
+  /** gptimage is set up here: offer "From Claude Code", the images it made (server/gptimage-link.js). */
+  claudeCode?: boolean;
   /** The activity pills own the top centre; the field waits under them while they show. */
   islandsHeight?: number;
   /** Puts every favourite on the sticker sheet (sheet/Sheet.tsx), to print. */
@@ -138,6 +140,21 @@ export function GallerySearchBar({ search, setSearch, count, open, setOpen, hidd
               <span>Favorites</span>
             </button>
           </Tip>
+          {claudeCode && !hiddenSpace ? (
+            <Tip content={search.claudeCode ? 'Show everything' : 'Only images made from Claude Code'}>
+              <button
+                type="button"
+                className={cn('gallery-search-fav', search.claudeCode && 'is-on')}
+                aria-pressed={Boolean(search.claudeCode)}
+                aria-label="Only images made from Claude Code"
+                onMouseDown={(event) => event.preventDefault()}
+                onClick={() => setSearch({ ...search, claudeCode: !search.claudeCode })}
+              >
+                <Terminal size={14} />
+                <span>From Claude Code</span>
+              </button>
+            </Tip>
+          ) : null}
           {search.favorites && !hiddenSpace && !search.q.trim() && count !== 0 ? (
             // The starred pictures as one folder, zipped: what "Favorites" shows, ready to keep or send.
             <Tip content="Download all favorites as a folder (.zip)">
@@ -180,18 +197,20 @@ export function GallerySearchBar({ search, setSearch, count, open, setOpen, hidd
 /** What an empty result says, and the one way back. */
 export function SearchEmpty({ search, onClear, hiddenSpace = false }: { search: GallerySearch; onClear: () => void; hiddenSpace?: boolean }) {
   const words = search.q.trim();
-  const onlyStars = search.favorites && !words;
+  const onlyStars = search.favorites && !words && !search.claudeCode;
+  const onlyClaude = Boolean(search.claudeCode) && !words && !search.favorites;
   return (
     <section className="gallery">
       <div className="empty stage-empty search-empty" aria-live="polite">
         <div className="stage-mark"><SearchMark className="stage-layer" star={onlyStars} /></div>
         <div className="stage-copy">
-          <h2>{onlyStars ? 'No favorites yet' : <>Nothing matches “{words}”{search.favorites ? ' in favorites' : ''}</>}</h2>
+          <h2>{onlyStars ? 'No favorites yet' : onlyClaude ? 'No images from Claude Code yet' : <>Nothing matches{words ? ` “${words}”` : ''}{search.favorites ? ' in favorites' : ''}{search.claudeCode ? ' from Claude Code' : ''}</>}</h2>
           <p>{onlyStars
             ? `Star an image${hiddenSpace ? ' in Hidden' : ''} and it shows up here.`
+            : onlyClaude ? 'Images Claude Code makes with gptimage show up here.'
             : 'Search covers prompts, models and LoRAs. Try fewer words.'}</p>
           <div className="empty-actions">
-            <button type="button" className="reconnect-btn primary" onClick={onClear}><X size={13} /> {onlyStars ? 'Show everything' : 'Clear search'}</button>
+            <button type="button" className="reconnect-btn primary" onClick={onClear}><X size={13} /> {onlyStars || onlyClaude ? 'Show everything' : 'Clear search'}</button>
           </div>
         </div>
       </div>

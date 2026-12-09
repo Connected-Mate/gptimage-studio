@@ -194,12 +194,18 @@ async function inspectImage(buffer, declaredMime = "") {
   return { mime, width, height };
 }
 
-export async function saveUploadedReference({ buffer, name, mime: declaredMime = "" }) {
+/**
+ * Keeps a copy of an image in the studio's own reference folder. `source:
+ * "run"` is a copy a GPT Image run keeps of what it was given, so "Use these
+ * settings" brings the same pictures back even once the originals move or are
+ * deleted; those copies never show among the uploads.
+ */
+export async function saveUploadedReference({ buffer, name, mime: declaredMime = "" }, { source = "upload" } = {}) {
   if (!buffer?.length) throw new Error("That image is empty.");
   if (buffer.length > maxUploadBytes) throw new Error(`Reference images can be up to ${Math.round(maxUploadBytes / 1024 / 1024)} MB.`);
   const inspected = await inspectImage(buffer, declaredMime);
   const hash = crypto.createHash("sha256").update(buffer).digest("hex");
-  const existing = loadManifest().find((item) => item.hash === hash && item.source === "upload");
+  const existing = loadManifest().find((item) => item.hash === hash && item.source === source);
   if (existing && fs.existsSync(path.join(filesDir, existing.file)) && fs.existsSync(path.join(thumbsDir, existing.thumbnail))) return publicUploadAsset(existing);
   ensureDirs();
   const id = crypto.randomUUID();
@@ -213,7 +219,7 @@ export async function saveUploadedReference({ buffer, name, mime: declaredMime =
   else fs.writeFileSync(path.join(thumbsDir, thumbnail), buffer, { mode: 0o600 });
   const record = {
     id,
-    source: "upload",
+    source,
     name: safeName(name),
     mime: inspected.mime,
     width: inspected.width,
@@ -228,8 +234,10 @@ export async function saveUploadedReference({ buffer, name, mime: declaredMime =
   return publicUploadAsset(record);
 }
 
+const kept = (item) => item.source === "upload" || item.source === "run";
+
 export function readUploadedReference(id, variant = "media") {
-  const record = loadManifest().find((item) => item.id === String(id || "") && item.source === "upload");
+  const record = loadManifest().find((item) => item.id === String(id || "") && kept(item));
   if (!record) return null;
   const isThumb = variant === "thumbnail";
   const file = path.join(isThumb ? thumbsDir : filesDir, isThumb ? record.thumbnail : record.file);
@@ -322,7 +330,7 @@ export async function bytesForReference(req, id) {
     if (!vault.item.upscaleActive) return original;
     return preferUpscale(original, async () => readVaultAsset(req, vaultId, "upscale"));
   }
-  const upload = loadManifest().find((item) => item.id === id && item.source === "upload");
+  const upload = loadManifest().find((item) => item.id === id && kept(item));
   if (upload) {
     const file = path.resolve(filesDir, upload.file);
     if (!file.startsWith(`${path.resolve(filesDir)}${path.sep}`) || !fs.existsSync(file)) throw new Error("That reference image is gone.");

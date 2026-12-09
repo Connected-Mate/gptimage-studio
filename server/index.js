@@ -45,6 +45,7 @@ import { emptyTrash, restoreTrash, scheduleTrashPurge, trashGalleryItems, trashS
 import { jobs, queueClearsAt, runGptJob, runJob, runMockJob, setTerminalJob } from './jobs.js';
 import { codexReady } from './gptimage.js';
 import { startGptRecovery } from './gpt-recover.js';
+import { gptimageHome, gptimageLinked, startGptimageLink } from './gptimage-link.js';
 import { cancelPrompt, cancelPrompts } from './comfy-queue.js';
 import { loraInfos } from './lora-info.js';
 import { hfEndpoint, hfTokenStatus, saveHfToken } from './hf-access.js';
@@ -298,7 +299,7 @@ function networkTls(thisComputer) {
 app.post("/api/network/tls", (req, res) => {
   if (!requireThisComputer(req, res)) return;
   if (tlsFromShell) {
-    res.status(409).json({ ok: false, error: "HTTPS is set with HEISS_TLS_CERT and HEISS_TLS_KEY where HEISS UI starts. Change it there." });
+    res.status(409).json({ ok: false, error: "HTTPS is set with HEISS_TLS_CERT and HEISS_TLS_KEY where GPT Image Studio starts. Change it there." });
     return;
   }
   const off = !req.body?.cert && !req.body?.key;
@@ -344,14 +345,14 @@ function sessionSeconds(req) {
  */
 function requireAdmin(req, res) {
   if (canAdmin(req)) return true;
-  res.status(403).json({ ok: false, reason: "computer-only", error: "Do this on the computer running HEISS UI. Other devices can be allowed in Settings › Connection." });
+  res.status(403).json({ ok: false, reason: "computer-only", error: "Do this on the computer running GPT Image Studio. Other devices can be allowed in Settings › Connection." });
   return false;
 }
 
 /** Creating, erasing or re-keying Hidden happens at the computer it runs on, never from the network. */
 function requireThisComputer(req, res) {
   if (clientOf(req).thisComputer) return true;
-  res.status(403).json({ ok: false, reason: "this-computer", error: "Only the computer running HEISS UI can do this." });
+  res.status(403).json({ ok: false, reason: "this-computer", error: "Only the computer running GPT Image Studio can do this." });
   return false;
 }
 
@@ -718,7 +719,9 @@ app.get("/api/comfy/status", async function comfyStatus(req, res) {
   // GPT Image: the "server" is the ChatGPT sign-in Codex holds; there is no ComfyUI to ask.
   if (gptMode) {
     const ready = codexReady();
-    res.json({ connected: ready, engine: "gptimage", url: "chatgpt", latencyMs: 0, version: "GPT Image", device: "ChatGPT subscription", ...(ready ? {} : { error: "Signed out of ChatGPT: run codex login" }) });
+    // A gptimage sign-in (gptimage-link.js) is its own: the studio still draws through Codex, so say which one is missing.
+    const signedOut = fs.existsSync(path.join(gptimageHome(), "auth.json")) ? "Codex is signed out (your gptimage sign-in is separate): run codex login" : "Signed out of ChatGPT: run codex login";
+    res.json({ connected: ready, engine: "gptimage", url: "chatgpt", latencyMs: 0, version: "GPT Image", device: "ChatGPT subscription", gptimageLinked: gptimageLinked(), ...(ready ? {} : { error: signedOut }) });
     return;
   }
   const startedAt = performance.now();
@@ -1003,7 +1006,7 @@ app.get("/api/output-dir/detect", async (req, res) => {
 app.post("/api/output-dir/browse", async (req, res) => {
   // The picker opens on this machine's screen, so only its own browser may ask.
   if (!clientOf(req).thisComputer) {
-    res.status(403).json({ ok: false, error: "The folder picker only opens on the computer running HEISS UI." });
+    res.status(403).json({ ok: false, error: "The folder picker only opens on the computer running GPT Image Studio." });
     return;
   }
   try {
@@ -1291,9 +1294,9 @@ app.delete("/api/workflows/:id", (req, res) => {
   }
 });
 
-/** A gallery search from the query string (q, favorites=1), or null. Search results are never stacked. */
+/** A gallery search from the query string (q, favorites=1, from=claude-code), or null. Search results are never stacked. */
 function searchFilter(req) {
-  return galleryFilter({ q: String(req.query.q || "").slice(0, 200), favorites: req.query.favorites === "1" });
+  return galleryFilter({ q: String(req.query.q || "").slice(0, 200), favorites: req.query.favorites === "1", origin: req.query.from === "claude-code" ? "gptimage" : "" });
 }
 
 /** The gallery with its runs collapsed; a run can straddle a page, so it collapses first. */
@@ -1809,8 +1812,18 @@ app.post("/api/generate", async (req, res) => {
       res.status(400).json({ ok: false, error: error.message });
       return;
     }
-    body.referenceAssets = ids.map((assetId, index) => ({ slot: "reference", assetId, name: gptReferences[index]?.name || "" }));
-    body.startImageId = ids[0] || "";
+    // The run keeps its own copy of each picture, so "Use these settings" brings the same ones back even
+    // once the original is moved or deleted. Never for Hidden: its pictures stay in Hidden.
+    const keptIds = [];
+    for (const [index, assetId] of ids.entries()) {
+      let kept = assetId;
+      if (!body.privateVault && !assetId.startsWith("vault:")) {
+        try { kept = (await saveUploadedReference(gptReferences[index], { source: "run" })).id; } catch { /* the original id still works */ }
+      }
+      keptIds.push(kept);
+    }
+    body.referenceAssets = keptIds.map((assetId, index) => ({ slot: index ? `reference_${index + 1}` : "reference", assetId, name: gptReferences[index]?.name || "" }));
+    body.startImageId = keptIds[0] || "";
     body.startImageName = gptReferences[0]?.name || "";
   }
   // What is made from a Hidden image stays hidden, wherever it was asked for.
@@ -2261,7 +2274,7 @@ app.delete("/api/model-folders", async (req, res) => {
 // The person points at a folder the scan missed; it still has to read as a models folder.
 app.post("/api/model-folders/pick", async (req, res) => {
   if (!clientOf(req).thisComputer) {
-    res.status(403).json({ ok: false, error: "The folder picker only opens on the computer running HEISS UI." });
+    res.status(403).json({ ok: false, error: "The folder picker only opens on the computer running GPT Image Studio." });
     return;
   }
   try {
@@ -2406,8 +2419,8 @@ app.post("/api/update/install", async (req, res) => {
       // A release copy has no git to pull: download the new release, swap it in on restart.
       if (!before.canInstall && before.download?.status !== "ready") {
         res.json({ ...before, updated: false, message: before.unsigned
-          ? `HEISS UI ${before.latest} isn’t signed with the release key, so it wasn’t installed. To install it anyway, download it from ${before.url} and replace this folder, keeping the data folder.`
-          : `HEISS UI ${before.latest} is available. Download it from ${before.url} and replace this folder, keeping the data folder.` });
+          ? `GPT Image Studio ${before.latest} isn’t signed with the release key, so it wasn’t installed. To install it anyway, download it from ${before.url} and replace this folder, keeping the data folder.`
+          : `GPT Image Studio ${before.latest} is available. Download it from ${before.url} and replace this folder, keeping the data folder.` });
         return;
       }
       if (before.download?.status === "ready") { res.json({ ...before, updated: false }); return; }
@@ -2577,7 +2590,7 @@ app.get("/comfy/*path", async (req, res) => {
 
 const dist = path.join(root, "dist");
 // An unknown API route must fail as JSON, never fall through to the app page.
-app.all("/api/*splat", (_req, res) => res.status(404).json({ ok: false, error: "Unknown API route. If HEISS UI was updated, restart it." }));
+app.all("/api/*splat", (_req, res) => res.status(404).json({ ok: false, error: "Unknown API route. If GPT Image Studio was updated, restart it." }));
 
 if (fs.existsSync(dist)) serveApp(app, dist);
 
@@ -2598,10 +2611,10 @@ startServers(app, {
   port,
   fallback: !dev,
   onFatal(error) {
-    let message = `\n  HEISS UI couldn’t start: ${error.message}\n`;
+    let message = `\n  GPT Image Studio couldn’t start: ${error.message}\n`;
     // Where the running copy answered: this computer, or the one address HOST names.
     const runningHost = !error.host || error.host === "127.0.0.1" ? "localhost" : error.host.includes(":") ? `[${error.host}]` : error.host;
-    if (error.heissRunning) message = `\n  HEISS UI is already running: http://${runningHost}:${error.port}\n`;
+    if (error.heissRunning) message = `\n  GPT Image Studio is already running: http://${runningHost}:${error.port}\n`;
     else if (error.code === "EADDRINUSE") message = dev
       ? `\n  Port ${port} is already in use. Stop what uses it, or set another PORT in .env.\n`
       : `\n  Ports ${port} to ${port + 9} are all in use. Set another PORT in .env.\n`;
@@ -2616,7 +2629,7 @@ startServers(app, {
     beginSession();
     // From here on everything that names the address (banner, phone links in Settings) uses this one.
     setListeningPort(listening);
-    if (moved) console.log(`\n  Port ${requestedPort} is in use, so HEISS UI is on ${listening} this time.`);
+    if (moved) console.log(`\n  Port ${requestedPort} is in use, so GPT Image Studio is on ${listening} this time.`);
     // localhost rather than 127.0.0.1: same server, but browsers only allow passkeys
     // (Touch ID, Windows Hello for Hidden) on a name, never on an address.
     const shownHost = host === "0.0.0.0" || host === "::" || host === "127.0.0.1" ? "localhost" : host;
@@ -2641,6 +2654,8 @@ startServers(app, {
     }).catch(() => {});
     // GPT Image: pictures a stopped server never saved come back into the gallery.
     if (gptMode) startGptRecovery();
+    // Images made from Claude Code with gptimage, when it is set up on this computer.
+    if (gptMode) startGptimageLink();
     // Tells scripts/start.mjs this version runs, so a fresh update is kept, and where to open it.
     process.send?.({ type: "ready", version: appVersion, url: `http://${shownHost}:${pagePort}` });
   }

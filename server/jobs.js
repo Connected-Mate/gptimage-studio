@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import path from 'node:path';
 import { comfy, comfyUrl, normalizeComfyError, noteComfyReachable } from './comfy.js';
 import { cancelPrompt, promptTracker } from './comfy-queue.js';
 import { describeFailure } from './failures.js';
@@ -14,7 +15,9 @@ import { keptMessage, missedUpscaleState, pairRunOutputs, runUpscaleState } from
 import { writeCivitaiParameters } from './civitai.js';
 import { markWorkflowUsed } from './workflow-catalog.js';
 import { remainingMs, RunTimer, slowSteps } from './generation-timing.js';
-import { gptViewUrl, makeImages, rememberThreads } from './gptimage.js';
+import { gptOutputDir, gptViewUrl, makeImages, rememberThreads } from './gptimage.js';
+import { appendStudioHistory } from './gptimage-link.js';
+import { readUploadedReference } from './reference-assets.js';
 import { generationEstimate, generationWarm, recordGeneration, recordUpscale, upscaleEstimate } from './timings.js';
 import { upscaleLeftMs, upscaleWork } from './upscale-timing.js';
 
@@ -873,6 +876,9 @@ export async function runGptJob(id, body, references = []) {
   replaceGalleryJob(id, outputs, body, jobs);
   markWorkflowUsed(body.profileId || body.model || "", outputs[0]?.url || "");
   setTerminalJob(id, { status: "done", outputs });
+  // The shared history with gptimage (gptimage-link.js): only when gptimage is set up here, never for Hidden.
+  const referenceFiles = (body.referenceAssets || []).map((item) => readUploadedReference(item.assetId)?.file).filter(Boolean);
+  for (const item of outputs) appendStudioHistory({ prompt: body.prompt, file: path.join(gptOutputDir(), item.filename), width: item.width, height: item.height, references: referenceFiles });
 }
 
 export { runJob };

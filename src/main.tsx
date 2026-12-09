@@ -298,9 +298,9 @@ function App() {
       const status = await apiJson<UpdateStatus>("/api/update/status").catch(() => null);
       if (status) setUpdateStatus(status);
       const result = status?.result;
-      if (result && !result.ok) showToast(result.rolledBack ? `HEISS UI ${result.to} didn’t start. Back on ${result.from}${result.error ? ` (${result.error})` : ""}.` : result.error || "The update didn’t install", "error");
+      if (result && !result.ok) showToast(result.rolledBack ? `GPT Image Studio ${result.to} didn’t start. Back on ${result.from}${result.error ? ` (${result.error})` : ""}.` : result.error || "The update didn’t install", "error");
       else if (status?.release) setJustUpdated(result?.to || status.current || "");
-      else showToast("HEISS UI updated", "success");
+      else showToast("GPT Image Studio updated", "success");
     }).catch(() => null);
   }, []);
 
@@ -314,7 +314,7 @@ function App() {
     // An old marker (the restart never came back here) says nothing about this page.
     if (Date.now() - pending.at > 10 * 60 * 1000) return;
     if (typeof pending.lan !== "boolean") {
-      showToast("HEISS UI restarted", "success");
+      showToast("GPT Image Studio restarted", "success");
       return;
     }
     const wanted = pending.lan;
@@ -323,9 +323,9 @@ function App() {
         const address = network.addresses[0];
         showToast(wanted ? "Open on other devices" : "Closed to other devices", "success", wanted && address ? { description: `On this network: ${window.location.protocol}//${address}:${window.location.port || network.port}` } : undefined);
       } else {
-        showToast(wanted ? "Still closed to other devices" : "Still open to other devices", "error", { description: "HEISS UI restarted, but the setting didn’t take. Settings › Connection says why.", duration: Infinity });
+        showToast(wanted ? "Still closed to other devices" : "Still open to other devices", "error", { description: "GPT Image Studio restarted, but the setting didn’t take. Settings › Connection says why.", duration: Infinity });
       }
-    }).catch(() => showToast("HEISS UI restarted", "success"));
+    }).catch(() => showToast("GPT Image Studio restarted", "success"));
   }, []);
 
   // A release download runs on the server; follow it while it is in flight.
@@ -392,7 +392,7 @@ function App() {
       if (sync.failing && sync.pending > 0 && !loraSyncFailing.current) {
         showToast(sync.locked
           ? "LoRA changes are saved on this device. Sign in again to sync them."
-          : "Can’t reach HEISS UI. LoRA changes are saved on this device and sync when it’s back.", "error");
+          : "Can’t reach GPT Image Studio. LoRA changes are saved on this device and sync when it’s back.", "error");
       } else if (!sync.failing && loraSyncFailing.current && !sync.pending) {
         showToast("LoRA changes synced", "success");
       }
@@ -857,8 +857,8 @@ function App() {
     const key = `heiss-ui:exit-told:${exit.at}`;
     try { if (localStorage.getItem(key)) return; localStorage.setItem(key, "1"); } catch { /* told this session at most */ }
     const when = new Date(exit.lastSeen || exit.at).toLocaleString([], { weekday: "short", hour: "2-digit", minute: "2-digit" });
-    const details = [`HEISS UI stopped: ${exit.reason}`, `Last seen running: ${new Date(exit.lastSeen || exit.at).toISOString()}`, exit.code !== null ? `Exit code: ${exit.code}` : "", exit.signal ? `Signal: ${exit.signal}` : "", exit.detail ? `\nLast output:\n${exit.detail}` : ""].filter(Boolean).join("\n");
-    showToast("HEISS UI stopped unexpectedly last time", "warning", {
+    const details = [`GPT Image Studio stopped: ${exit.reason}`, `Last seen running: ${new Date(exit.lastSeen || exit.at).toISOString()}`, exit.code !== null ? `Exit code: ${exit.code}` : "", exit.signal ? `Signal: ${exit.signal}` : "", exit.detail ? `\nLast output:\n${exit.detail}` : ""].filter(Boolean).join("\n");
+    showToast("GPT Image Studio stopped unexpectedly last time", "warning", {
       description: `${exit.reason.replace(/\.?$/, ".")} Last seen running ${when}.`,
       duration: 20_000,
       action: { label: "Copy details", onClick: () => { void copyToClipboard(details, "Details copied"); } }
@@ -877,7 +877,7 @@ function App() {
         if (typeof data.atComputer === "boolean") setAtComputer(data.atComputer);
         if (data.previousExit) tellPreviousExit(data.previousExit);
       })
-      .catch((error) => setHealth({ ok: false, error: error instanceof Error && !/fetch|load failed/i.test(error.message) ? error.message : "Can’t reach HEISS UI. Make sure it’s running." }));
+      .catch((error) => setHealth({ ok: false, error: error instanceof Error && !/fetch|load failed/i.test(error.message) ? error.message : "Can’t reach GPT Image Studio. Make sure it’s running." }));
   }
 
   /** The status poll mostly returns the same answer; a new object would re-render the whole app every five seconds. */
@@ -1013,8 +1013,8 @@ function App() {
   async function installUpdate({ confirm = true }: { confirm?: boolean } = {}) {
     const release = Boolean(updateStatus?.release);
     if (confirm && !await confirmAction(release
-      ? { title: `Update to HEISS UI ${updateStatus?.latest}?`, description: `Downloads${updateStatus?.size ? ` ${formatUpdateBytes(updateStatus.size)}` : " the update"} and installs it when HEISS UI restarts.`, action: "Download" }
-      : { title: "Update HEISS UI?", description: "Pulls the latest code, installs packages and rebuilds.", action: "Update" })) return;
+      ? { title: `Update to GPT Image Studio ${updateStatus?.latest}?`, description: `Downloads${updateStatus?.size ? ` ${formatUpdateBytes(updateStatus.size)}` : " the update"} and installs it when GPT Image Studio restarts.`, action: "Download" }
+      : { title: "Update GPT Image Studio?", description: "Pulls the latest code, installs packages and rebuilds.", action: "Update" })) return;
     try {
       setUpdateBusy(true);
       const data = await apiJson<UpdateStatus>("/api/update/install", { method: "POST" });
@@ -1026,7 +1026,7 @@ function App() {
       if (data.updated) {
         try { localStorage.setItem(updateInstalledKey, JSON.stringify({ at: Date.now() })); } catch { /* the success toast just won't show */ }
       }
-      showToast(data.updated ? "Update installed. Restart HEISS UI to use it." : data.message || "Up to date", data.updated ? "success" : "default");
+      showToast(data.updated ? "Update installed. Restart GPT Image Studio to use it." : data.message || "Up to date", data.updated ? "success" : "default");
     } catch (error) {
       showToast(error instanceof Error ? error.message : "Couldn’t update", "error", { action: { label: "Try again", onClick: () => installUpdate({ confirm: false }) } });
     } finally {
@@ -1043,7 +1043,7 @@ function App() {
     try {
       await apiJson("/api/update/restart", { method: "POST" });
     } catch (error) {
-      showToast(error instanceof Error ? error.message : "Couldn’t restart HEISS UI", "error", { id: restartToastId, duration: Infinity, action: { label: "Try again", onClick: () => restartHeiss({ update, lan }) } });
+      showToast(error instanceof Error ? error.message : "Couldn’t restart GPT Image Studio", "error", { id: restartToastId, duration: Infinity, action: { label: "Try again", onClick: () => restartHeiss({ update, lan }) } });
       return false;
     }
     // A downloaded update goes in with any restart, so say so when the page comes back.
@@ -1052,7 +1052,7 @@ function App() {
       if (withUpdate) localStorage.setItem(updateInstalledKey, JSON.stringify({ at }));
       else localStorage.setItem(restartedKey, JSON.stringify({ at, ...(typeof lan === "boolean" ? { lan } : {}) }));
     } catch { /* the toast just won't show */ }
-    showToast(withUpdate ? "Installing the update…" : "Restarting HEISS UI…", "default", { id: restartToastId, duration: Infinity, description: "This page reloads when it’s back.", glyph: <RefreshCw size={16} className="spin" /> });
+    showToast(withUpdate ? "Installing the update…" : "Restarting GPT Image Studio…", "default", { id: restartToastId, duration: Infinity, description: "This page reloads when it’s back.", glyph: <RefreshCw size={16} className="spin" /> });
     setRestarting(true);
     // Wait for a server that started after the restart, then load its new page.
     const deadline = at + 3 * 60 * 1000;
@@ -1062,7 +1062,7 @@ function App() {
       if (Date.now() > deadline) {
         setRestarting(false);
         try { localStorage.removeItem(restartedKey); } catch { /* nothing to clear */ }
-        showToast("HEISS UI didn’t come back", "error", { id: restartToastId, description: "Start it again with its launcher, then reload.", duration: Infinity, action: { label: "Reload", onClick: () => window.location.reload() } });
+        showToast("GPT Image Studio didn’t come back", "error", { id: restartToastId, description: "Start it again with its launcher, then reload.", duration: Infinity, action: { label: "Reload", onClick: () => window.location.reload() } });
         return;
       }
       window.setTimeout(poll, 1000);
@@ -1640,6 +1640,31 @@ function App() {
     setStartImageName(first?.name || "");
   }
 
+  /**
+   * A GPT Image run's pictures back in the prompt bar, in order ("Use these
+   * settings"). The run keeps its own copies (server: source "run"), shown
+   * like uploads; an older run's gallery or Hidden picture is used as it was.
+   */
+  function restoreReferences(refs: Array<{ slot?: string; assetId?: string; name?: string }>) {
+    const list: SelectedReferenceAsset[] = refs.filter((ref) => ref?.assetId).slice(0, 6).map((ref, index) => {
+      const id = String(ref.assetId);
+      const name = String(ref.name || "Reference image");
+      const base = { id, name, mime: "image/png", width: 0, height: 0, size: 0, createdAt: "" };
+      let asset: ReferenceAsset;
+      if (id.startsWith("vault:")) asset = { ...base, source: "vault", thumbnailUrl: "", privacyDomain: "vault", galleryItemId: id.slice(6) };
+      else if (id.startsWith("gallery:")) {
+        let url = "";
+        try { url = atob(id.slice(8).replace(/-/g, "+").replace(/_/g, "/")); } catch { /* shown without a preview */ }
+        asset = { ...base, source: "generation", thumbnailUrl: url.startsWith("/") ? url : "", url, privacyDomain: "gallery" };
+      } else asset = { ...base, source: "upload", thumbnailUrl: `/api/reference-assets/${encodeURIComponent(id)}/thumbnail`, url: `/api/reference-assets/${encodeURIComponent(id)}/media`, privacyDomain: "gallery" };
+      return { slot: index ? `reference_${index + 1}` : "reference", asset };
+    });
+    setReferenceAssets(list);
+    setStartImage("");
+    setStartImageId(list[0]?.asset.id || "");
+    setStartImageName(list[0]?.asset.name || "");
+  }
+
   async function useOutputAsStartImage(item: GalleryItem) {
     if (!canUseStartImage || item.status !== "done" || item.type !== "image" || !item.url || item.vaultLocked) {
       showToast("This model can’t use this image as a reference", "error");
@@ -1695,7 +1720,7 @@ function App() {
   const { generate, cancelJob, cancelQueue, clearGallery, clearFailedItems, resetAllSettings, clearAllCache, openOutputFolder, deleteItem, deleteItems } = generationActions;
 
   const viewerActions = useViewerControls({
-    draft: { prompt, negative, seed, mode, model, width, height, steps, cfg, count, loras }, active, deleteItem, doneGallery: zenGallery, generate, generateDisabled, height, lastTapRef, lastTouchRef, mode, models, prefs, setActive, setCfg, setClipType, setCount, setCustomSize, setDenoise, setFps, setFrames, setHeight, setIsDraggingViewer, setLoras: setLorasWithMemory, setMode, setModel, setNegative, setPrompt, setSampler, setScheduler, setSeed, setShowDetails, setStartImage, setStartImageId, setStartImageName, setSteps, setTextEncoder, setTextEncoders, setVae, setViewerPan, setViewerZoom, setWeightDtype, setWidth, setZenSelectedId, showToast, touchGestureRef, viewerDragEndRef, viewerDragRef, viewerPan, viewerZoom, visibleGallery, width, zenItem, zenStripDragRef, zenStripRef, viewerGallery
+    draft: { prompt, negative, seed, mode, model, width, height, steps, cfg, count, loras }, active, deleteItem, doneGallery: zenGallery, generate, generateDisabled, height, lastTapRef, lastTouchRef, mode, models, prefs, setActive, setCfg, setClipType, setCount, setCustomSize, setDenoise, setFps, setFrames, setHeight, setIsDraggingViewer, setLoras: setLorasWithMemory, setMode, setModel, setNegative, setPrompt, setSampler, setScheduler, setSeed, setShowDetails, setStartImage, setStartImageId, setStartImageName, setSteps, setTextEncoder, setTextEncoders, setVae, setViewerPan, setViewerZoom, setWeightDtype, setWidth, setZenSelectedId, showToast, touchGestureRef, viewerDragEndRef, viewerDragRef, viewerPan, viewerZoom, visibleGallery, width, zenItem, zenStripDragRef, zenStripRef, viewerGallery, restoreReferences
   });
   const { resetViewer, openItem, applyAllSettings, applyLoras, moveZen, moveViewer, goLatestZen, submitZenPrompt, startZenStripDrag, dragZenStrip, stopZenStripDrag, selectZenItem, zoomViewer, wheelViewer, clickViewer, startViewerDrag, dragViewer, stopViewerDrag, startViewerTouch, moveViewerTouch, endViewerTouch } = viewerActions;
 

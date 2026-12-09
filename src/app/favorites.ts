@@ -9,11 +9,12 @@ import type { ShowToast } from './toast';
  * the server says no. "Favourites" in the gallery search shows only these.
  */
 
-export type GallerySearch = { q: string; favorites: boolean };
+/** `claudeCode`: only the images made from Claude Code with gptimage (server/gptimage-link.js). */
+export type GallerySearch = { q: string; favorites: boolean; claudeCode?: boolean };
 export const emptySearch: GallerySearch = { q: "", favorites: false };
 
 export function searchActive(search?: GallerySearch | null) {
-  return Boolean(search && (search.q.trim() || search.favorites));
+  return Boolean(search && (search.q.trim() || search.favorites || search.claudeCode));
 }
 
 export function canStar(item: GalleryItem | null | undefined) {
