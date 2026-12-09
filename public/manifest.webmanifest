@@ -1,6 +1,6 @@
 {
-  "name": "HEISS UI",
-  "short_name": "HEISS",
+  "name": "GPT Image Studio",
+  "short_name": "GPT Image",
   "description": "A local image and video studio for ComfyUI.",
   "start_url": "/",
   "scope": "/",

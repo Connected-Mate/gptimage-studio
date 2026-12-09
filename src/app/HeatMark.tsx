@@ -2,24 +2,30 @@ import React, { useEffect, useRef, useState } from 'react';
 import { trackCanvasSize } from './canvasSize';
 
 /**
- * The website's footer wordmark, brought into the app: "HEISS UI" in pixel
+ * The website's footer wordmark, brought into the app: "GPT Image Studio" in pixel
  * letters that develop out of a gray flow mosaic. A small, dense flame
  * stands on the pointer and warms the letters beside it. Press to stoke it.
  *
  * The site draws its letters with PP Neue Bit, which must not ship with the
- * app, so the letters here come from a tiny built-in 5x7 pixel alphabet. The
+ * app, so the letters here come from a tiny built-in pixel alphabet, 7 rows tall. The
  * shader is the site's (docs/fx.js), with a faint ember glow at rest.
  */
 
 const GLYPHS: Record<string, string[]> = {
-  H: ['X...X', 'X...X', 'X...X', 'XXXXX', 'X...X', 'X...X', 'X...X'],
-  E: ['XXXXX', 'X....', 'X....', 'XXXX.', 'X....', 'X....', 'XXXXX'],
+  G: ['.XXX', 'X...', 'X...', 'X.XX', 'X..X', 'X..X', '.XXX'],
+  P: ['XXX.', 'X..X', 'X..X', 'XXX.', 'X...', 'X...', 'X...'],
+  T: ['XXX', '.X.', '.X.', '.X.', '.X.', '.X.', '.X.'],
   I: ['XXX', '.X.', '.X.', '.X.', '.X.', '.X.', 'XXX'],
-  S: ['.XXXX', 'X....', 'X....', '.XXX.', '....X', '....X', 'XXXX.'],
-  U: ['X...X', 'X...X', 'X...X', 'X...X', 'X...X', 'X...X', '.XXX.'],
+  M: ['X...X', 'XX.XX', 'X.X.X', 'X.X.X', 'X...X', 'X...X', 'X...X'],
+  A: ['.XX.', 'X..X', 'X..X', 'XXXX', 'X..X', 'X..X', 'X..X'],
+  E: ['XXXX', 'X...', 'X...', 'XXX.', 'X...', 'X...', 'XXXX'],
+  S: ['.XXX', 'X...', 'X...', '.XX.', '...X', '...X', 'XXX.'],
+  U: ['X..X', 'X..X', 'X..X', 'X..X', 'X..X', 'X..X', '.XX.'],
+  D: ['XXX.', 'X..X', 'X..X', 'X..X', 'X..X', 'X..X', 'XXX.'],
+  O: ['.XX.', 'X..X', 'X..X', 'X..X', 'X..X', 'X..X', '.XX.'],
   ' ': ['..', '..', '..', '..', '..', '..', '..']
 };
-const TEXT = 'HEISS UI';
+const TEXT = 'GPT IMAGE STUDIO';
 const SUB = 3;            // shader cells per letter pixel
 const ROWS = 7;
 const MARGIN_X = 3;       // cells
@@ -330,7 +336,7 @@ export function HeatMark({ className }: { className?: string }) {
   }, []);
 
   return (
-    <div ref={wrapRef} className={className} style={{ aspectRatio: heatMarkAspect }} role="img" aria-label="HEISS UI">
+    <div ref={wrapRef} className={className} style={{ aspectRatio: heatMarkAspect }} role="img" aria-label="GPT Image Studio">
       {failed
         ? <img className="about-mark-fallback" src="/heiss-lockup-white.svg" alt="" aria-hidden="true" draggable={false} />
         : <canvas ref={canvasRef} aria-hidden="true" />}

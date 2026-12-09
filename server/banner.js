@@ -1,5 +1,5 @@
 /**
- * The startup banner: the HEISS UI wordmark as a dot mosaic, like the one in
+ * The startup banner: the GPT Image Studio wordmark as a dot mosaic, like the one in
  * Settings › About, with an ember glow at the foot of the I.
  *
  * Braille cells give real dots (2×4 per character), large when the terminal
@@ -10,14 +10,20 @@
  */
 
 const GLYPHS = {
-  H: ["X...X", "X...X", "X...X", "XXXXX", "X...X", "X...X", "X...X"],
-  E: ["XXXXX", "X....", "X....", "XXXX.", "X....", "X....", "XXXXX"],
+  G: [".XXX", "X...", "X...", "X.XX", "X..X", "X..X", ".XXX"],
+  P: ["XXX.", "X..X", "X..X", "XXX.", "X...", "X...", "X..."],
+  T: ["XXX", ".X.", ".X.", ".X.", ".X.", ".X.", ".X."],
   I: ["XXX", ".X.", ".X.", ".X.", ".X.", ".X.", "XXX"],
-  S: [".XXXX", "X....", "X....", ".XXX.", "....X", "....X", "XXXX."],
-  U: ["X...X", "X...X", "X...X", "X...X", "X...X", "X...X", ".XXX."],
+  M: ["X...X", "XX.XX", "X.X.X", "X.X.X", "X...X", "X...X", "X...X"],
+  A: [".XX.", "X..X", "X..X", "XXXX", "X..X", "X..X", "X..X"],
+  E: ["XXXX", "X...", "X...", "XXX.", "X...", "X...", "XXXX"],
+  S: [".XXX", "X...", "X...", ".XX.", "...X", "...X", "XXX."],
+  U: ["X..X", "X..X", "X..X", "X..X", "X..X", "X..X", ".XX."],
+  D: ["XXX.", "X..X", "X..X", "X..X", "X..X", "X..X", "XXX."],
+  O: [".XX.", "X..X", "X..X", "X..X", "X..X", "X..X", ".XX."],
   " ": ["..", "..", "..", "..", "..", "..", ".."]
 };
-const TEXT = "HEISS UI";
+const TEXT = "GPT IMAGE STUDIO";
 const ROWS = 7;
 
 /** Letter pixels as a grid of booleans, one column gap between letters. */
@@ -33,7 +39,7 @@ function letterGrid() {
 }
 
 // Where the ember sits, in letter pixels: the foot of the first I.
-const EMBER_X = 12;
+const EMBER_X = 17;
 
 function hash(x, y) {
   const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
@@ -128,12 +134,12 @@ export function terminalSupport(stream = process.stdout, env = process.env, plat
 const dim = (text, depth) => (depth ? `\x1b[2m${text}\x1b[22m` : text);
 const ember = (text, depth) => (depth ? `${colorCode([1, 0.55, 0.18], depth)}${text}\x1b[39m` : text);
 
-/** Print the banner and where HEISS UI is listening. Resolves once drawn. */
+/** Print the banner and where GPT Image Studio is listening. Resolves once drawn. */
 export function printBanner({ version = "", url = "", comfyUrl = "" } = {}, stream = process.stdout) {
   const support = terminalSupport(stream);
   const { depth, style } = support;
-  // The large Braille mark is 80 columns wide plus the margin.
-  const large = style === "braille" && (stream.columns || 0) >= 86;
+  // The large Braille mark is twice as wide as the small one: only when it fits, plus the margin.
+  const large = style === "braille" && (stream.columns || 0) >= renderWordmark({ depth: 0, large: true })[0].length + 6;
   const pad = "  ";
   const info = [
     "",

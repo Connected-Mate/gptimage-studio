@@ -4,10 +4,11 @@ import { renderWordmark, terminalSupport } from "./banner.js";
 
 const strip = (line) => line.replace(/\x1b\[[0-9;]*m/g, "");
 
-test("the large mark is 80 columns and only used when asked", () => {
+test("the large mark is twice as wide as the small one and only used when asked", () => {
   const lines = renderWordmark({ depth: 0, large: true });
+  const small = renderWordmark({ depth: 0 });
   assert.equal(lines.length, 7);
-  assert.ok(lines.every((line) => line.length <= 80));
+  assert.ok(lines.every((line) => line.length <= small[0].length * 2));
 });
 
 test("the wordmark fits an 80-column terminal in both styles", () => {

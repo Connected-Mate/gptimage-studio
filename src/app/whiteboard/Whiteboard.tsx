@@ -501,7 +501,7 @@ function Canvas({ initial, boards, onClose, onRenamed, onSaved, onSwitch, onCrea
         } catch {
           misses += 1;
           if (misses < 12) continue;
-          patchGenerate(genId, { status: 'error', error: 'Lost the connection to HEISS UI. The image may still finish in the gallery.' });
+          patchGenerate(genId, { status: 'error', error: 'Lost the connection to GPT Image Studio. The image may still finish in the gallery.' });
           return;
         }
         if (job.status === 'queued' || job.status === 'running') { noteProgress(genId, job.progress); continue; }
@@ -513,7 +513,7 @@ function Canvas({ initial, boards, onClose, onRenamed, onSaved, onSwitch, onCrea
         }
         if (job.status === 'error') { patchGenerate(genId, { status: 'error', error: job.error || 'The image couldn’t be made. Try again.' }); return; }
         if (job.status === 'canceled' || job.status === 'canceling') { patchGenerate(genId, { status: 'canceled' }); return; }
-        if (job.status === 'missing') { patchGenerate(genId, { status: 'error', error: 'This run was interrupted when HEISS UI restarted. Try again.' }); return; }
+        if (job.status === 'missing') { patchGenerate(genId, { status: 'error', error: 'This run was interrupted when GPT Image Studio restarted. Try again.' }); return; }
       }
     } finally {
       polling.current.delete(jobId);
@@ -573,7 +573,7 @@ function Canvas({ initial, boards, onClose, onRenamed, onSaved, onSwitch, onCrea
     const jobId = gen.data.jobId;
     patchGenerate(genId, { status: 'canceled' });
     const response = await apiFetch(`/api/jobs/${encodeURIComponent(jobId)}/cancel`, { method: 'POST' }).catch(() => null);
-    if (!response?.ok) showToast('Couldn’t reach HEISS UI to stop it. It may still finish in the gallery.', 'error');
+    if (!response?.ok) showToast('Couldn’t reach GPT Image Studio to stop it. It may still finish in the gallery.', 'error');
   }, [patchGenerate, showToast]);
 
   // ---- Links.

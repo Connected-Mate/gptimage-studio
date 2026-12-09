@@ -105,7 +105,7 @@ export function useUpdateActivity({ status, thisComputer, restarting, justUpdate
         ...base,
         glyph,
         wide: true,
-        title: `HEISS UI ${latest} is here`,
+        title: `GPT Image Studio ${latest} is here`,
         meta: status?.highlight
           ? <>{status.highlight}{status.more ? <span className="uup-more"> · {status.more} more</span> : null}</>
           : status?.size ? `${formatBytes(status.size)}, downloads in the background` : 'Downloads in the background',
@@ -129,7 +129,7 @@ export function useUpdateActivity({ status, thisComputer, restarting, justUpdate
       return {
         ...base,
         glyph,
-        title: `HEISS UI ${latest} is ready`,
+        title: `GPT Image Studio ${latest} is ready`,
         meta: running ? `Restarting stops ${generations}` : 'Takes a few seconds',
         action: running ? { label: 'When done', run: () => setArmed(true) } : { label: 'Restart', run: onRestart },
         dismiss: { label: 'Dismiss', run: () => setPutAway(`ready:${latest}`) }
@@ -150,7 +150,7 @@ export function useUpdateActivity({ status, thisComputer, restarting, justUpdate
         ...base,
         state: 'done',
         glyph,
-        title: `You’re on HEISS UI ${justUpdated}`,
+        title: `You’re on GPT Image Studio ${justUpdated}`,
         meta: <a className="uup-link" href={releaseNotesUrl(justUpdated)} target="_blank" rel="noreferrer">See what’s new</a>,
         dismiss: { label: 'Dismiss', run: onDoneUpdated },
         expire: { after: UPDATED_HOLD_MS, run: onDoneUpdated }

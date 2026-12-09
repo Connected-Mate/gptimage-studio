@@ -202,7 +202,7 @@ async function unzip(zip, dest) {
  */
 async function checkSignature(asset, sha256) {
   if (!signingConfigured()) return;
-  if (!asset.sigUrl) throw new Error("This release isn’t signed with the HEISS UI release key, so it wasn’t installed.");
+  if (!asset.sigUrl) throw new Error("This release isn’t signed with the GPT Image Studio release key, so it wasn’t installed.");
   const response = await fetch(asset.sigUrl, { signal: AbortSignal.timeout(30000) });
   if (!response.ok) throw new Error(`Couldn’t download the release signature (${response.status}). Try again.`);
   const sig = (await response.text()).slice(0, 64 * 1024);
@@ -276,7 +276,7 @@ export async function startReleaseUpdate(root) {
   const asset = pickAsset(release);
   if (!asset) throw new Error("The latest release has no download.");
   if (!isNewer(asset.version, readVersion(root))) throw new Error("This copy is already up to date.");
-  if (installable(asset).reason === "unsigned") throw new Error(`HEISS UI ${asset.version} isn’t signed with the release key, so it can’t be installed from here. To install it anyway, download it from ${release.html_url || releasesUrl}.`);
+  if (installable(asset).reason === "unsigned") throw new Error(`GPT Image Studio ${asset.version} isn’t signed with the release key, so it can’t be installed from here. To install it anyway, download it from ${release.html_url || releasesUrl}.`);
   state = { status: "downloading", version: asset.version, receivedBytes: 0, totalBytes: asset.size };
   running = download(root, asset, release.html_url || releasesUrl);
   return { ...state };

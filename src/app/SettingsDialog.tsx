@@ -102,7 +102,7 @@ function ComfyAddressRow({ current, search, showToast, onSaved }: { current: str
       if (data.saved) { setNote('Saved. Connected to ComfyUI.'); onSaved(); }
       else setNote('ComfyUI responds at that address.');
     } catch {
-      setNote('Can’t reach HEISS UI. Make sure it’s running.');
+      setNote('Can’t reach GPT Image Studio. Make sure it’s running.');
     } finally {
       setBusy(false);
     }
@@ -163,7 +163,7 @@ function ComfySearchRow({ enabled, onSaved }: { enabled: boolean; onSaved: () =>
       onSaved();
     } catch {
       setChecked(!next);
-      setNote('Couldn’t save that. Make sure HEISS UI is running.');
+      setNote('Couldn’t save that. Make sure GPT Image Studio is running.');
     }
   };
   return (
@@ -268,7 +268,7 @@ function RestartGroup({ confirmAction, onComfyBack, restartHeiss, heissRestartin
   const [heissFailed, setHeissFailed] = React.useState(false);
   const unsupervised = Boolean(updateStatus?.release && updateStatus.supervised === false) || heissFailed;
   const restartApp = async () => {
-    if (!await confirmAction({ title: 'Restart HEISS UI?', description: 'Running generations stop and this page reloads.', action: 'Restart HEISS UI', destructive: true })) return;
+    if (!await confirmAction({ title: 'Restart GPT Image Studio?', description: 'Running generations stop and this page reloads.', action: 'Restart GPT Image Studio', destructive: true })) return;
     if (!await restartHeiss()) setHeissFailed(true);
   };
   const heissLine = heissRestarting ? 'This page reloads when it’s done.'
@@ -280,8 +280,8 @@ function RestartGroup({ confirmAction, onComfyBack, restartHeiss, heissRestartin
       <Row label="ComfyUI" description={comfyLine}>
         <RestartButton what="ComfyUI" busy={comfy.busy} done={comfyBack} disabled={comfy.off || comfy.info === null} onClick={comfy.restart} />
       </Row>
-      <Row label="HEISS UI" description={heissLine}>
-        <RestartButton what="HEISS UI" busy={heissRestarting} disabled={unsupervised} onClick={restartApp} />
+      <Row label="GPT Image Studio" description={heissLine}>
+        <RestartButton what="GPT Image Studio" busy={heissRestarting} disabled={unsupervised} onClick={restartApp} />
       </Row>
     </Group>
   );
@@ -368,7 +368,7 @@ function InpaintSuggestions({ onGetModels }: { onGetModels?: () => void }) {
   const { plan } = useStarterPlan();
   const families = plan?.families || [];
   return (
-    <Row label="Models that can inpaint" description={onGetModels ? 'Each downloads in the studio with its text encoder and VAE.' : 'Get one on the computer running HEISS UI.'} stacked>
+    <Row label="Models that can inpaint" description={onGetModels ? 'Each downloads in the studio with its text encoder and VAE.' : 'Get one on the computer running GPT Image Studio.'} stacked>
       <div className="set-suggest">
         <ul className="set-chips" aria-label="Suggested models">
           {families.length ? families.map((family) => (
@@ -431,7 +431,7 @@ function ReleaseUpdateRow({ status, busy, restarting, checking, onCheck, onInsta
     return (
       <Row
         label={<Status tone="ok">{latest} is ready to install</Status>}
-        description={status.supervised ? 'Running generations stop when HEISS UI restarts.' : 'Quit HEISS UI and open it again to finish.'}
+        description={status.supervised ? 'Running generations stop when GPT Image Studio restarts.' : 'Quit GPT Image Studio and open it again to finish.'}
         stacked
       >
         <div className="about-update">
@@ -446,7 +446,7 @@ function ReleaseUpdateRow({ status, busy, restarting, checking, onCheck, onInsta
       <>
         {resultRow}
         <Row
-          label={<Status tone="warn">HEISS UI {latest} is available</Status>}
+          label={<Status tone="warn">GPT Image Studio {latest} is available</Status>}
           description={download?.status === 'error'
             ? `The download stopped: ${download.error}`
             : status.canInstall
@@ -472,7 +472,7 @@ function ReleaseUpdateRow({ status, busy, restarting, checking, onCheck, onInsta
       {resultRow}
       <Row
         label={<Status tone={status.error ? 'bad' : status.ok ? 'ok' : undefined}>{status.error || (result?.ok && result.to ? `Updated to ${result.to}` : status.ok ? 'Up to date' : 'Not checked yet')}</Status>}
-        description={status.current ? `HEISS UI ${status.current}. Checks GitHub for a newer release.` : 'Checks GitHub for a newer release.'}
+        description={status.current ? `GPT Image Studio ${status.current}. Checks GitHub for a newer release.` : 'Checks GitHub for a newer release.'}
         stacked
       >
         <div className="about-update">{check}</div>
@@ -501,7 +501,7 @@ function HelpGroup({ copyToClipboard }: { copyToClipboard: (text: string) => Pro
       <Row label="Troubleshooting" description="Common errors and how to fix them.">
         <a className="btn is-ghost" href={troubleshootingUrl()} target="_blank" rel="noreferrer"><LifeBuoy size={13} /> Open</a>
       </Row>
-      <Row label="Copy diagnostics" description="HEISS UI, ComfyUI and Node.js versions, system and GPU, for a bug report. Prompts, images and file names aren’t included.">
+      <Row label="Copy diagnostics" description="GPT Image Studio, ComfyUI and Node.js versions, system and GPU, for a bug report. Prompts, images and file names aren’t included.">
         <button className="btn" onClick={() => copy.copyWith(copyDiagnostics)}><CopyIcon copied={Boolean(copy.copied)} /> {copy.copied ? 'Copied' : 'Copy'}</button>
       </Row>
     </Group>
@@ -1102,7 +1102,7 @@ export function SettingsDialog({ view, open, section, onSectionChange, onClose, 
               </div>
             </Group>
 
-            {thisComputer ? <Group title="Updates" note={updateStatus?.restartRequired ? 'Restart HEISS UI to finish updating.' : undefined}>
+            {thisComputer ? <Group title="Updates" note={updateStatus?.restartRequired ? 'Restart GPT Image Studio to finish updating.' : undefined}>
               {updateStatus?.release ? (
                 <ReleaseUpdateRow
                   status={updateStatus}
@@ -1136,7 +1136,7 @@ export function SettingsDialog({ view, open, section, onSectionChange, onClose, 
             <section className="feedback-hero">
               <div className="feedback-hero-copy">
                 <span className="feedback-hero-eyebrow">Feedback</span>
-                <strong>Make HEISS better.</strong>
+                <strong>Make GPT Image Studio better.</strong>
                 <p>Report a bug or suggest an idea on the public board.</p>
                 <div className="feedback-hero-actions">
                   <button type="button" className="feedback-hero-post" onClick={() => openFeedback({ from: 'settings' })}>
@@ -1171,6 +1171,9 @@ export function SettingsDialog({ view, open, section, onSectionChange, onClose, 
             </Group>
 
             <Group title="Credits">
+              <Row label="HEISS UI by Leander de Buhr" description="Based on HEISS UI by Leander de Buhr. The interface, the gallery, Hidden and the references manager are his work.">
+                <a className="btn is-ghost" href="https://github.com/tristmeister/HEISS-UI" target="_blank" rel="noreferrer"><ExternalLink size={13} /> HEISS UI</a>
+              </Row>
               <Row label="J-AI Studio by Jasper" description="HEISS UI started as a fork of J-AI Studio. The prompt-first idea and much of the foundation are his work.">
                 <a className="btn is-ghost" href="https://github.com/jasperdevs/J-AI-Studio" target="_blank" rel="noreferrer"><ExternalLink size={13} /> J-AI Studio</a>
               </Row>

@@ -227,7 +227,7 @@ export function applyPending(root, log = () => {}) {
 
   // The backup may still hold files a rollback could not put back; never delete those.
   if (stuck.length) {
-    const error = `Files from an earlier rollback are still in .update: ${describeLeftovers(stuck)}. Close anything using the HEISS UI folder and start again.`;
+    const error = `Files from an earlier rollback are still in .update: ${describeLeftovers(stuck)}. Close anything using the GPT Image Studio folder and start again.`;
     writeResult(root, { ok: false, from, to: pending.version, error });
     log(`Skipped the update to ${pending.version}: ${error}`);
     return null;
@@ -272,7 +272,7 @@ export function applyPending(root, log = () => {}) {
   const applied = { from, to: pending.version, node: pending.node || "", moved, placed, lockChanged: lockPackages(path.join(root, "package-lock.json")) !== lockBefore };
   writeJson(path.join(dir, "applied.json"), applied);
   clearStaging(root);
-  log(`Updated HEISS UI ${from || "?"} → ${pending.version}`);
+  log(`Updated GPT Image Studio ${from || "?"} → ${pending.version}`);
   return applied;
 }
 
@@ -294,7 +294,7 @@ export function rollback(root, reason, log = () => {}) {
   fs.rmSync(path.join(dir, "applied.json"), { force: true });
   const left = stuck.length ? ` Some files could not be put back yet and will be retried on the next start: ${describeLeftovers(stuck)}.` : "";
   writeResult(root, { ok: false, rolledBack: true, from: applied.from, to: applied.to, error: `${reason}${left}`, ...(stuck.length ? { leftovers: stuck } : {}) });
-  log(`HEISS UI ${applied.to} did not start (${reason}). Went back to ${applied.from || "the previous version"}.${left}`);
+  log(`GPT Image Studio ${applied.to} did not start (${reason}). Went back to ${applied.from || "the previous version"}.${left}`);
   return true;
 }
 

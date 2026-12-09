@@ -172,7 +172,7 @@ export const boardApi = {
     try {
       response = await apiFetch(`/api/boards/${encodeURIComponent(id)}`, { method: 'PUT', keepalive, ...json({ board, baseRevision }) });
     } catch {
-      throw new Error('Can’t reach HEISS UI. Your board will save when it’s back.');
+      throw new Error('Can’t reach GPT Image Studio. Your board will save when it’s back.');
     }
     const data = await response.json().catch(() => ({}));
     if (response.status === 409 && data.board) throw new BoardConflict(data.board);

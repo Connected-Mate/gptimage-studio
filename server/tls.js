@@ -61,7 +61,7 @@ export function inspectTls(certPath = "", keyPath = "") {
     // Throws when the key does not belong to the certificate, or either is not PEM.
     tls.createSecureContext({ cert: certPem, key: keyPem });
     if (!x509.checkPrivateKey(crypto.createPrivateKey(keyPem))) throw new Error("The key doesn’t belong to this certificate.");
-    if (report.expired) throw new Error(`The certificate expired on ${report.validTo.slice(0, 10)}. Renew it (for Tailscale: tailscale cert), then restart HEISS UI.`);
+    if (report.expired) throw new Error(`The certificate expired on ${report.validTo.slice(0, 10)}. Renew it (for Tailscale: tailscale cert), then restart GPT Image Studio.`);
     if (!report.names.length) throw new Error("The certificate has no host name, so browsers won’t accept it.");
     report.ok = true;
     report.pem = { cert: certPem, key: keyPem };

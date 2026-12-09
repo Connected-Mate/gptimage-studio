@@ -741,7 +741,7 @@ function WorkflowSheet({ view, open, onClose }: { view: Record<string, any>; ope
           <input className="is-framed" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={`Search ${profiles.length} models`} aria-label="Search models" spellCheck={false} autoComplete="off" />
         </label>
       ) : null}
-      {!profiles.length ? <p className="phone-empty">{(view.comfyStatus?.connected) ? 'No models yet. Get one on the computer running HEISS UI.' : 'ComfyUI is offline. Models show up when it’s back.'}</p> : null}
+      {!profiles.length ? <p className="phone-empty">{(view.comfyStatus?.connected) ? 'No models yet. Get one on the computer running GPT Image Studio.' : 'ComfyUI is offline. Models show up when it’s back.'}</p> : null}
       {starred.length ? <><h3 className="phone-section">Favorites</h3><div className="phone-group">{starred.map(row)}</div></> : null}
       {recent.length ? <><h3 className="phone-section">Recent</h3><div className="phone-group">{recent.map(row)}</div></> : null}
       {rest.some((profile) => !profile.id.startsWith('custom:')) ? <><h3 className="phone-section">{starred.length || recent.length ? 'All models' : ''}</h3><div className="phone-group">{rest.filter((profile) => !profile.id.startsWith('custom:')).map(row)}</div></> : null}
@@ -947,7 +947,7 @@ function MoreSheet({ view, open, onClose, statusText }: { view: Record<string, a
       <h3 className="phone-section">Hidden</h3>
       <div className="phone-group">
         {!hidden.enabled
-          ? <p className="phone-note">Set up Hidden on the computer running HEISS UI, in Settings › Hidden. Then unlock it here with its password.</p>
+          ? <p className="phone-note">Set up Hidden on the computer running GPT Image Studio, in Settings › Hidden. Then unlock it here with its password.</p>
           : hidden.unlocked
             ? <button type="button" className="phone-row" onClick={() => { hidden.lock(); onClose(); }}><LockKeyhole size={20} /><span>Lock Hidden<small>Also locks when idle</small></span></button>
             : <button type="button" className="phone-row" onClick={() => { onClose(); hidden.requestUnlock(null); }}><LockKeyhole size={20} /><span>Unlock Hidden</span></button>}
@@ -963,7 +963,7 @@ function MoreSheet({ view, open, onClose, statusText }: { view: Record<string, a
           <SlidersHorizontal size={20} /><span>Use the full studio<small>All controls, laid out for a larger screen</small></span>
         </button>
       </div>
-      <p className="phone-note">Models, folders, downloads and updates are managed on the computer running HEISS UI.</p>
+      <p className="phone-note">Models, folders, downloads and updates are managed on the computer running GPT Image Studio.</p>
     </Sheet>
   );
 }

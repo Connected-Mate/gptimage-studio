@@ -49,7 +49,7 @@ function HttpsRows({ tls, supervised, restartHeiss, showToast, onSaved, Row, Sta
       await apiJson('/api/network/tls', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(off ? {} : { cert, key }) });
       setEditing(false);
       onSaved();
-      showToast(off ? 'HTTPS turns off when HEISS UI restarts' : 'Saved. HTTPS starts when HEISS UI restarts.', 'success');
+      showToast(off ? 'HTTPS turns off when GPT Image Studio restarts' : 'Saved. HTTPS starts when GPT Image Studio restarts.', 'success');
     } catch (error) {
       setProblem(error instanceof Error ? error.message : 'Those files can’t be used');
     } finally {
@@ -84,7 +84,7 @@ function HttpsRows({ tls, supervised, restartHeiss, showToast, onSaved, Row, Sta
         ) : null}
       </Row>
       {pending ? (
-        <Row label="Waiting for a restart" description={next.configured ? `HTTPS${next.ok ? ` for ${next.names.join(', ')}` : ''} starts when HEISS UI restarts.` : 'HTTPS turns off when HEISS UI restarts.'}>
+        <Row label="Waiting for a restart" description={next.configured ? `HTTPS${next.ok ? ` for ${next.names.join(', ')}` : ''} starts when GPT Image Studio restarts.` : 'HTTPS turns off when GPT Image Studio restarts.'}>
           {supervised && atComputer ? <button className="btn" onClick={() => { restartHeiss(); }}>Restart now</button> : null}
         </Row>
       ) : null}
@@ -147,7 +147,7 @@ function StudioPasswordRow({ access, onSaved, showToast, Row, Status }: { access
     : state.hidden ? <Status tone="warn">Using the Hidden password</Status>
     : <Status tone="warn">No studio password</Status>;
   const description = !state ? undefined
-    : !atComputer ? 'Other devices sign in with it. Set it on the computer running HEISS UI.'
+    : !atComputer ? 'Other devices sign in with it. Set it on the computer running GPT Image Studio.'
     : state.set ? 'Other devices sign in with it. Changing it signs every device out.'
     : state.hidden ? 'Other devices sign in with the Hidden password for now. Set a studio password to keep them separate.'
     : 'Other devices need it to sign in.';
@@ -236,7 +236,7 @@ export function OtherDevicesGroup({ canChange, confirmAction, restartHeiss, rest
       description: next
         ? 'Running generations stop and this page reloads.'
         : 'Running generations stop and other devices disconnect.',
-      action: 'Restart HEISS UI'
+      action: 'Restart GPT Image Studio'
     })) return;
     setBusy(true);
     try {
@@ -253,7 +253,7 @@ export function OtherDevicesGroup({ canChange, confirmAction, restartHeiss, rest
   const setAdmin = async (enabled: boolean) => {
     if (enabled && !await confirmAction({
       title: 'Trust other devices with admin?',
-      description: 'Signed-in devices can then update HEISS UI, install nodes and models, change the output folder and clear the gallery.',
+      description: 'Signed-in devices can then update GPT Image Studio, install nodes and models, change the output folder and clear the gallery.',
       action: 'Allow admin'
     })) return;
     try {
@@ -281,12 +281,12 @@ export function OtherDevicesGroup({ canChange, confirmAction, restartHeiss, rest
   };
 
   const description = !lan ? undefined
-    : lan.source === 'flag' ? 'On because HEISS UI was started with --lan.'
-    : lan.source === 'shell' ? 'Set by HOST when HEISS UI was started, so it can’t be changed here.'
+    : lan.source === 'flag' ? 'On because GPT Image Studio was started with --lan.'
+    : lan.source === 'shell' ? 'Set by HOST when GPT Image Studio was started, so it can’t be changed here.'
     : restarting ? 'Restarting…'
-    : pending ? (lan.supervised ? `${lan.saved ? 'Turns on' : 'Turns off'} when HEISS UI restarts.` : `${lan.saved ? 'Turns on' : 'Turns off'} the next time you start HEISS UI.`)
+    : pending ? (lan.supervised ? `${lan.saved ? 'Turns on' : 'Turns off'} when GPT Image Studio restarts.` : `${lan.saved ? 'Turns on' : 'Turns off'} the next time you start GPT Image Studio.`)
     : on ? 'Phones and other computers on this network can open the studio after signing in.'
-    : 'Lets phones and other computers on this network open the studio. Switching restarts HEISS UI.';
+    : 'Lets phones and other computers on this network open the studio. Switching restarts GPT Image Studio.';
   const noPassword = Boolean(access && !access.studioPassword.set && !access.studioPassword.hidden);
   const devices = access?.devices || [];
 
@@ -331,7 +331,7 @@ export function OtherDevicesGroup({ canChange, confirmAction, restartHeiss, rest
         <StudioPasswordRow access={access} onSaved={loadAccess} showToast={showToast} Row={Row} Status={Status} />
         <Row
           label="Trust other devices with admin"
-          description={`Lets signed-in devices update HEISS UI, install nodes and models, change the output folder and clear the gallery.${atComputer ? '' : ' Only the computer running HEISS UI can change this.'}`}
+          description={`Lets signed-in devices update GPT Image Studio, install nodes and models, change the output folder and clear the gallery.${atComputer ? '' : ' Only the computer running GPT Image Studio can change this.'}`}
           disabled={!atComputer || !access}
         >
           <Switch label="Trust other devices with admin" checked={Boolean(access?.adminFromDevices)} disabled={!atComputer || !access} onChange={setAdmin} />

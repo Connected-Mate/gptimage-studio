@@ -41,8 +41,8 @@ export function DeviceGate({ children }: React.PropsWithChildren) {
     } catch (error) {
       if (error instanceof ApiError && error.status === 403) {
         setState(error.reason === 'host'
-          ? { kind: 'refused', title: 'Open HEISS UI by its address', text: error.message }
-          : { kind: 'refused', title: 'Not open to other devices', text: 'On the computer running HEISS UI, turn on “Open on other devices” in Settings › Connection, then reload this page.' });
+          ? { kind: 'refused', title: 'Open GPT Image Studio by its address', text: error.message }
+          : { kind: 'refused', title: 'Not open to other devices', text: 'On the computer running GPT Image Studio, turn on “Open on other devices” in Settings › Connection, then reload this page.' });
         return;
       }
       // Not reachable at all: the studio has its own offline screens.
@@ -62,7 +62,7 @@ export function DeviceGate({ children }: React.PropsWithChildren) {
   if (state.kind === 'refused') return <GateMessage title={state.title} text={state.text} />;
   const { studioPassword } = state.status;
   if (!studioPassword.set && !studioPassword.hidden) {
-    return <GateMessage title="Set a studio password" text="Other devices sign in with a studio password. Set one on the computer running HEISS UI in Settings › Connection, then reload this page." />;
+    return <GateMessage title="Set a studio password" text="Other devices sign in with a studio password. Set one on the computer running GPT Image Studio in Settings › Connection, then reload this page." />;
   }
   return <SignIn legacy={studioPassword.hidden} onSignedIn={() => { window.location.reload(); }} />;
 }
@@ -115,10 +115,10 @@ function SignIn({ legacy, onSignedIn }: { legacy: boolean; onSignedIn: () => voi
       <div className="empty stage-empty hidden-lock-stage">
         <div className="stage-mark"><LockMark className="stage-layer" stage={stage} /></div>
         <div className="stage-copy">
-          <h2>{stage === 'opening' ? 'Signed in' : 'Sign in to HEISS UI'}</h2>
+          <h2>{stage === 'opening' ? 'Signed in' : 'Sign in to GPT Image Studio'}</h2>
           <p>{legacy
             ? 'Enter the studio password. Until one is set, it’s the Hidden password.'
-            : 'Enter the studio password set on the computer running HEISS UI.'}</p>
+            : 'Enter the studio password set on the computer running GPT Image Studio.'}</p>
           <div className="empty-actions">
             {stage !== 'opening' ? (
               <div className="hidden-unlock">
