@@ -1,0 +1,54 @@
+{
+  "shot-favourites": {
+    "w": 1600,
+    "h": 1000,
+    "x2": true,
+    "ratio": 1.6
+  },
+  "shot-gallery": {
+    "w": 1600,
+    "h": 1000,
+    "x2": true,
+    "ratio": 1.6
+  },
+  "shot-presets": {
+    "w": 1600,
+    "h": 1000,
+    "x2": true,
+    "ratio": 1.6
+  },
+  "shot-references": {
+    "w": 1600,
+    "h": 1000,
+    "x2": true,
+    "ratio": 1.6
+  },
+  "shot-reuse": {
+    "w": 1600,
+    "h": 1000,
+    "x2": true,
+    "ratio": 1.6
+  },
+  "shot-sheet": {
+    "w": 1600,
+    "h": 1000,
+    "x2": true,
+    "ratio": 1.6
+  },
+  "shot-whiteboard": {
+    "w": 1600,
+    "h": 1000,
+    "x2": true,
+    "ratio": 1.6
+  },
+  "icon": true,
+  "poster-en.jpg": true,
+  "poster-fr.jpg": true,
+  "promo-en.mp4": true,
+  "promo-en.vtt": true,
+  "promo-en.webm": true,
+  "promo-fr.mp4": true,
+  "promo-fr.vtt": true,
+  "promo-fr.webm": true,
+  "mascot": true
+}

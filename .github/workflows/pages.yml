@@ -1,8 +1,13 @@
 name: Pages
 
+# Publishes the project site (site/, FR at / and EN at /en/) to
+# https://connected-mate.github.io/gptimage-studio/ on every push to main.
+# site/_src holds the sources of the site (sheet, raw assets, video pipeline)
+# and is left out of what gets published.
 on:
   push:
     branches: [main]
+    paths: ['site/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -12,7 +17,7 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   deploy:
@@ -25,8 +30,10 @@ jobs:
       - uses: actions/configure-pages@v6
         with:
           enablement: true
+      - name: Copy the site without its sources
+        run: rsync -a --exclude '_src' site/ _site/
       - uses: actions/upload-pages-artifact@v4
         with:
-          path: docs
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4

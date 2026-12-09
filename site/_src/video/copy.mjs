@@ -1,0 +1,43 @@
+// All on-screen copy of the film, FR (tutoiement, like the site) and EN (written natively).
+// Lines reuse the site sheet (site/_src/project.json) and the app's own words, so the film
+// never promises more than the app does. Timings live in beats.mjs.
+export const COPY = {
+  fr: {
+    name: 'GPT Image Studio',
+    promise: 'Un studio d’images sur ton abonnement ChatGPT',
+    tagline: 'sur ton ordinateur · sans clé d’API',
+    ref: 'Glisse une image en référence.',
+    refNote: 'jusqu’à 6, depuis la galerie ou le Finder',
+    type: 'Dis ce qu’il faut changer.',
+    gen: 'GPT Image la dessine.',
+    genNote: 'accéléré · environ 90 s en vrai',
+    result: 'Elle arrive dans ta galerie.',
+    wb: 'Sur le tableau blanc, relie et enchaîne.',
+    wbNote: 'une image → un prompt → une nouvelle image',
+    fav: 'Mets tes préférées en favori.',
+    zip: 'Toutes d’un coup, en un .zip.',
+    sheet: 'Une planche d’autocollants, en PDF à imprimer.',
+    endLine: 'Un studio d’images sur ton abonnement ChatGPT',
+    endChips: 'Gratuit · open source · ton abonnement ChatGPT',
+    url: 'connected-mate.github.io/gptimage-studio',
+  },
+  en: {
+    name: 'GPT Image Studio',
+    promise: 'An image studio on your ChatGPT subscription',
+    tagline: 'on your own computer · no API key',
+    ref: 'Drop a picture in as a reference.',
+    refNote: 'up to 6, from the gallery or Finder',
+    type: 'Say what to change.',
+    gen: 'GPT Image draws it.',
+    genNote: 'sped up · about 90 s in real time',
+    result: 'It lands in your gallery.',
+    wb: 'On the whiteboard, link and chain.',
+    wbNote: 'an image → a prompt → a new image',
+    fav: 'Star the ones you love.',
+    zip: 'All of them at once, in one .zip.',
+    sheet: 'A sticker sheet, as a print-ready PDF.',
+    endLine: 'An image studio on your ChatGPT subscription',
+    endChips: 'Free · open source · your ChatGPT subscription',
+    url: 'connected-mate.github.io/gptimage-studio',
+  },
+};

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GPT Image Studio — ton studio GPT Image, sur ton ordinateur</title>
+<meta name="description" content="Studio d'images local et gratuit pour GPT Image via ton abonnement ChatGPT : galerie, références, tableau blanc, autocollants. Open source.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0a09" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://connected-mate.github.io/gptimage-studio/">
+<link rel="alternate" hreflang="fr" href="https://connected-mate.github.io/gptimage-studio/">
+<link rel="alternate" hreflang="en" href="https://connected-mate.github.io/gptimage-studio/en/">
+<link rel="alternate" hreflang="x-default" href="https://connected-mate.github.io/gptimage-studio/">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GPT Image Studio">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="https://connected-mate.github.io/gptimage-studio/">
+<meta property="og:title" content="GPT Image Studio — ton studio GPT Image, sur ton ordinateur">
+<meta property="og:description" content="Studio d'images local et gratuit pour GPT Image via ton abonnement ChatGPT : galerie, références, tableau blanc, autocollants. Open source.">
+<meta property="og:image" content="https://connected-mate.github.io/gptimage-studio/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GPT Image Studio, ton studio d'images sur ton abonnement ChatGPT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GPT Image Studio — ton studio GPT Image, sur ton ordinateur">
+<meta name="twitter:description" content="Studio d'images local et gratuit pour GPT Image via ton abonnement ChatGPT : galerie, références, tableau blanc, autocollants. Open source.">
+<meta name="twitter:image" content="https://connected-mate.github.io/gptimage-studio/assets/og.jpg">
+<meta name="twitter:image:alt" content="GPT Image Studio, ton studio d'images sur ton abonnement ChatGPT">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="motion.css">
+<script>
+document.documentElement.classList.replace('no-js', 'js');
+try {
+  var pick = localStorage.getItem('gptimage-studio-lang');
+  if (!pick && /^en/i.test(navigator.language || '')) { pick = 'en'; localStorage.setItem('gptimage-studio-lang', pick); }
+  if (pick === 'en') location.replace('en/' + location.search + location.hash);
+} catch (e) {}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "GPT Image Studio",
+  "applicationCategory": "DesignApplication",
+  "operatingSystem": "macOS, Windows, Linux",
+  "softwareRequirements": "Node.js 20.9+, Codex CLI signed in to ChatGPT",
+  "description": "Studio d'images local et gratuit pour GPT Image via ton abonnement ChatGPT : galerie, références, tableau blanc, autocollants. Open source.",
+  "url": "https://connected-mate.github.io/gptimage-studio/",
+  "image": "https://connected-mate.github.io/gptimage-studio/assets/og.jpg",
+  "inLanguage": [
+    "fr",
+    "en"
+  ],
+  "isAccessibleForFree": true,
+  "downloadUrl": "https://github.com/Connected-Mate/gptimage-studio",
+  "featureList": [
+    "Toutes tes images, rangées",
+    "Jusqu'à 6 références",
+    "Reprends une image en un clic",
+    "Des retouches toutes prêtes",
+    "Un tableau blanc pour tes idées",
+    "Tes favoris en un seul .zip",
+    "Planche d'autocollants",
+    "Rien ne se perd"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "Connected Mate",
+    "url": "https://connectedmate.com"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Alexandre Cormeraie",
+    "url": "https://cormeraie.fr"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  },
+  "license": "https://spdx.org/licenses/MIT.html",
+  "sameAs": [
+    "https://github.com/Connected-Mate/gptimage-studio"
+  ],
+  "isBasedOn": {
+    "@type": "SoftwareSourceCode",
+    "name": "HEISS UI",
+    "codeRepository": "https://github.com/tristmeister/HEISS-UI",
+    "author": {
+      "@type": "Person",
+      "name": "Leander de Buhr"
+    },
+    "license": "https://spdx.org/licenses/MIT.html"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "C'est gratuit ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. Le studio est gratuit et open source. Il utilise ton abonnement ChatGPT, donc les limites de ton forfait s'appliquent."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Il me faut une clé d'API ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Tu te connectes une fois avec ton compte ChatGPT, et c'est tout."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "C'est un outil officiel d'OpenAI ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. C'est un projet indépendant, sans lien avec OpenAI. La connexion avec ChatGPT est prévue pour Codex : garde-le pour un usage perso, sur ton ordinateur."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Où sont mes images ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sur ton ordinateur, dans Images › HEISS › gptimage. Rien n'est stocké ailleurs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Sur quel ordinateur ça marche ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mac, Windows ou Linux, avec Node.js 20.9 ou plus récent. Pas besoin de carte graphique."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "D'où vient ce studio ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Il part de HEISS UI, créé par Leander de Buhr, lui-même issu de J-AI Studio de Jasper. Les deux sont sous licence MIT : merci à eux pour ce beau travail."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Ça marche avec gptimage ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, chacun marche seul. Ensemble, le studio affiche les images faites par Claude Code, et Claude Code peut réutiliser celles faites dans le studio."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Comment le désinstaller ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Arrête le studio, puis supprime son dossier. Tes images restent dans Images."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#content">Aller au contenu</a>
+<header class="wrap top" data-header>
+  <a class="mark" href="./" aria-label="GPT Image Studio, accueil"><img src="assets/icon-192.png" alt="" width="32" height="32"><span>GPT Image Studio</span></a>
+  <nav class="langs" aria-label="Langue">
+    <span aria-current="true">FR</span><a href="en/" data-lang="en" data-lang-key="gptimage-studio-lang" hreflang="en" lang="en" aria-label="English version">EN</a>
+  </nav>
+</header>
+<main id="content">
+<section class="wrap hero" aria-labelledby="title" data-hero>
+  <p class="badge" data-hero-item><span class="badge__dot" aria-hidden="true"></span>Gratuit · open source · sans clé d'API</p>
+  <h1 class="display" id="title" data-hero-item>Un studio d'images sur ton <span class="accent">abonnement ChatGPT</span></h1>
+  <p class="lede" data-hero-item>Écris, glisse des références, relie tes idées sur un tableau blanc. GPT Image dessine, sans clé d'API, et tout reste rangé chez toi.</p>
+  <div class="cta" data-hero-item>
+    <button class="btn btn--go btn--lg" type="button" data-copy="Installe GPT Image Studio pour moi en suivant ce guide : https://github.com/Connected-Mate/gptimage-studio/blob/main/AGENT-SETUP.md
+Pars du dossier où tu travailles : regarde d'abord s'il y a déjà une copie de gptimage-studio, ou l'outil gptimage déjà installé. S'il y a une copie du studio, lance-la ou mets-la à jour sans toucher à son code. S'il n'y en a pas, dis-le-moi et propose de l'installer ici.
+Parle-moi simplement, sans jargon, et demande-moi avant toute action sensible (installer un logiciel, me connecter, supprimer quelque chose).
+Pour finir, ouvre le studio dans mon navigateur et fais une image de test pour me montrer que tout marche." data-copied="Prompt copié — colle-le dans ton agent">Copier le prompt d'installation</button>
+    <a class="btn btn--ghost btn--lg" href="https://github.com/Connected-Mate/gptimage-studio" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg><span>Voir le code sur GitHub</span></a>
+  </div>
+  <p class="fine" data-hero-item>Gratuit, sans clé d'API : ton abonnement ChatGPT suffit.</p>
+  <figure class="window window--hero" data-hero-window data-window aria-label="Capture du vrai studio">
+    <div class="window__bar" aria-hidden="true"><i></i><i></i><i></i><span>localhost:8799</span></div>
+    <picture><source type="image/webp" srcset="assets/shot-gallery.webp 1600w, assets/shot-gallery@2x.webp 2880w" sizes="(min-width: 1180px) 1120px, 100vw"><img src="assets/shot-gallery.jpg" width="1600" height="1000" alt="La galerie de GPT Image Studio avec des images générées et la barre de saisie" fetchpriority="high" decoding="async"></picture>
+  </figure>
+</section>
+
+<section class="wrap section" id="agent" aria-labelledby="agent-title" data-reveal>
+  <div class="setup">
+    <div class="setup__head">
+      <h2 class="h2" id="agent-title">Installe-le avec ton agent de code</h2>
+      <p class="section__lede">Copie le prompt, colle-le dans ton agent : il fait le reste.</p>
+      <button class="btn btn--go btn--lg" type="button" data-copy="Installe GPT Image Studio pour moi en suivant ce guide : https://github.com/Connected-Mate/gptimage-studio/blob/main/AGENT-SETUP.md
+Pars du dossier où tu travailles : regarde d'abord s'il y a déjà une copie de gptimage-studio, ou l'outil gptimage déjà installé. S'il y a une copie du studio, lance-la ou mets-la à jour sans toucher à son code. S'il n'y en a pas, dis-le-moi et propose de l'installer ici.
+Parle-moi simplement, sans jargon, et demande-moi avant toute action sensible (installer un logiciel, me connecter, supprimer quelque chose).
+Pour finir, ouvre le studio dans mon navigateur et fais une image de test pour me montrer que tout marche." data-copied="Prompt copié — colle-le dans ton agent"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15V6a3 3 0 0 1 3-3h7"/></svg><span>Copier le prompt d'installation</span></button>
+    </div>
+    <ol class="setup__steps" role="list"><li data-step="1"><span class="num" aria-hidden="true">1</span>Copie le prompt d'installation</li><li data-step="2"><span class="num" aria-hidden="true">2</span>Colle-le dans ton agent de code</li><li data-step="3"><span class="num" aria-hidden="true">3</span>Il installe, vérifie ta connexion ChatGPT et ouvre le studio</li></ol>
+    <ul class="agents" role="list" aria-label="Fonctionne par exemple avec ces agents"><li class="agent"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg><span>Claude Code</span></li><li class="agent"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg><span>Codex</span></li><li class="agent"><span class="agent__mono" aria-hidden="true">C</span><span>Cursor</span></li><li class="agent"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></svg><span>Gemini CLI</span></li><li class="agent"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.922 16.997C23.061 18.492 18.063 22.02 12 22.02 5.937 22.02.939 18.492.078 16.997A.641.641 0 0 1 0 16.741v-2.869a.883.883 0 0 1 .053-.22c.372-.935 1.347-2.292 2.605-2.656.167-.429.414-1.055.644-1.517a10.098 10.098 0 0 1-.052-1.086c0-1.331.282-2.499 1.132-3.368.397-.406.89-.717 1.474-.952C7.255 2.937 9.248 1.98 11.978 1.98c2.731 0 4.767.957 6.166 2.093.584.235 1.077.546 1.474.952.85.869 1.132 2.037 1.132 3.368 0 .368-.014.733-.052 1.086.23.462.477 1.088.644 1.517 1.258.364 2.233 1.721 2.605 2.656a.841.841 0 0 1 .053.22v2.869a.641.641 0 0 1-.078.256Zm-11.75-5.992h-.344a4.359 4.359 0 0 1-.355.508c-.77.947-1.918 1.492-3.508 1.492-1.725 0-2.989-.359-3.782-1.259a2.137 2.137 0 0 1-.085-.104L4 11.746v6.585c1.435.779 4.514 2.179 8 2.179 3.486 0 6.565-1.4 8-2.179v-6.585l-.098-.104s-.033.045-.085.104c-.793.9-2.057 1.259-3.782 1.259-1.59 0-2.738-.545-3.508-1.492a4.359 4.359 0 0 1-.355-.508Zm2.328 3.25c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm-5 0c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm3.313-6.185c.136 1.057.403 1.913.878 2.497.442.544 1.134.938 2.344.938 1.573 0 2.292-.337 2.657-.751.384-.435.558-1.15.558-2.361 0-1.14-.243-1.847-.705-2.319-.477-.488-1.319-.862-2.824-1.025-1.487-.161-2.192.138-2.533.529-.269.307-.437.808-.438 1.578v.021c0 .265.021.562.063.893Zm-1.626 0c.042-.331.063-.628.063-.894v-.02c-.001-.77-.169-1.271-.438-1.578-.341-.391-1.046-.69-2.533-.529-1.505.163-2.347.537-2.824 1.025-.462.472-.705 1.179-.705 2.319 0 1.211.175 1.926.558 2.361.365.414 1.084.751 2.657.751 1.21 0 1.902-.394 2.344-.938.475-.584.742-1.44.878-2.497Z"/></svg><span>GitHub Copilot</span></li><li class="agent"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false"><path d="M23.55 5.067c-1.2038-.002-2.1806.973-2.1806 2.1765v4.8676c0 .972-.8035 1.7594-1.7597 1.7594-.568 0-1.1352-.286-1.4718-.7659l-4.9713-7.1003c-.4125-.5896-1.0837-.941-1.8103-.941-1.1334 0-2.1533.9635-2.1533 2.153v4.8957c0 .972-.7969 1.7594-1.7596 1.7594-.57 0-1.1363-.286-1.4728-.7658L.4076 5.1598C.2822 4.9798 0 5.0688 0 5.2882v4.2452c0 .2147.0656.4228.1884.599l5.4748 7.8183c.3234.462.8006.8052 1.3509.9298 1.3771.313 2.6446-.747 2.6446-2.0977v-4.893c0-.972.7875-1.7593 1.7596-1.7593h.003a1.798 1.798 0 0 1 1.4718.7658l4.9723 7.0994c.4135.5905 1.05.941 1.8093.941 1.1587 0 2.1515-.9645 2.1515-2.153v-4.8948c0-.972.7875-1.7594 1.7596-1.7594h.194a.22.22 0 0 0 .2204-.2202v-4.622a.22.22 0 0 0-.2203-.2203Z"/></svg><span>Windsurf</span></li><li class="agent agent--any"><span>ou n'importe quel agent</span></li></ul>
+    <div class="manual">
+      <p>Tu préfères le faire à la main ? <span class="fine">macOS, Windows ou Linux · Node.js 20.9+ · Codex connecté à ChatGPT</span></p>
+      <div class="cmd"><code>git clone https://github.com/Connected-Mate/gptimage-studio &amp;&amp; cd gptimage-studio &amp;&amp; npm install &amp;&amp; npm start</code><button class="btn btn--chip" type="button" data-copy="git clone https://github.com/Connected-Mate/gptimage-studio &amp;&amp; cd gptimage-studio &amp;&amp; npm install &amp;&amp; npm start" data-copied="Commande copiée">Copier</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" id="features" aria-labelledby="features-title" data-reveal>
+  <p class="eyebrow">Fonctions</p>
+  <h2 class="h2" id="features-title">Ce que fait le studio</h2>
+  <ul class="tiles" role="list">
+      <li class="tile tile--half" data-tile="1"><div class="tile__media" style="--pos:50% 0%;--zoom:1.12"><picture><source type="image/webp" srcset="assets/shot-gallery.webp 1600w, assets/shot-gallery@2x.webp 2880w" sizes="(min-width: 900px) 580px, 100vw"><img src="assets/shot-gallery.jpg" width="1600" height="1000" alt="La galerie de GPT Image Studio avec des images générées et la barre de saisie" loading="lazy" decoding="async"></picture></div><div class="tile__text"><h3>Toutes tes images, rangées</h3><p>Une galerie qui garde chaque image. Cherche par mot, mets tes préférées en favori.</p></div></li>
+      <li class="tile tile--half" data-tile="2"><div class="tile__media" style="--pos:26% 100%;--zoom:1.32"><picture><source type="image/webp" srcset="assets/shot-references.webp 1600w, assets/shot-references@2x.webp 2880w" sizes="(min-width: 900px) 580px, 100vw"><img src="assets/shot-references.jpg" width="1600" height="1000" alt="La barre de saisie avec des images de référence glissées dedans" loading="lazy" decoding="async"></picture></div><div class="tile__text"><h3>Jusqu'à 6 références</h3><p>Glisse des images depuis le Finder ou ta galerie : GPT Image s'en inspire pour la suivante.</p></div></li>
+      <li class="tile tile--half" data-tile="3"><div class="tile__media" style="--pos:100% 0%;--zoom:1.55"><picture><source type="image/webp" srcset="assets/shot-reuse.webp 1600w, assets/shot-reuse@2x.webp 2880w" sizes="(min-width: 900px) 580px, 100vw"><img src="assets/shot-reuse.jpg" width="1600" height="1000" alt="Une image ouverte avec son prompt et le bouton « Use these settings »" loading="lazy" decoding="async"></picture></div><div class="tile__text"><h3>Reprends une image en un clic</h3><p>Chaque image garde son prompt et ses références. Un clic, et tout revient dans la barre pour repartir de là.</p></div></li>
+      <li class="tile tile--half" data-tile="4"><div class="tile__media" style="--pos:50% 100%;--zoom:1.6"><picture><source type="image/webp" srcset="assets/shot-presets.webp 1600w, assets/shot-presets@2x.webp 2880w" sizes="(min-width: 900px) 580px, 100vw"><img src="assets/shot-presets.jpg" width="1600" height="1000" alt="Les retouches toutes prêtes au-dessus de la barre de saisie, une référence attachée" loading="lazy" decoding="async"></picture></div><div class="tile__text"><h3>Des retouches toutes prêtes</h3><p>Avec une référence : agrandir, changer un seul détail, nouveau style, nouveau fond, nouvelle pose, photo produit, variantes.</p></div></li>
+      <li class="tile tile--third" data-tile="5"><div class="tile__media" style="--pos:30% 50%;--zoom:1.45"><picture><source type="image/webp" srcset="assets/shot-whiteboard.webp 1600w, assets/shot-whiteboard@2x.webp 2880w" sizes="(min-width: 900px) 380px, 100vw"><img src="assets/shot-whiteboard.jpg" width="1600" height="1000" alt="Le tableau blanc : des images reliées à une bulle de texte" loading="lazy" decoding="async"></picture></div><div class="tile__text"><h3>Un tableau blanc pour tes idées</h3><p>Relie des images à des bulles de texte, lance la génération, puis enchaîne les retouches.</p></div></li>
+      <li class="tile tile--third" data-tile="6"><div class="tile__media" style="--pos:45% 0%;--zoom:1.7"><picture><source type="image/webp" srcset="assets/shot-favourites.webp 1600w, assets/shot-favourites@2x.webp 2880w" sizes="(min-width: 900px) 380px, 100vw"><img src="assets/shot-favourites.jpg" width="1600" height="1000" alt="La galerie filtrée sur les favoris, avec le bouton de téléchargement .zip" loading="lazy" decoding="async"></picture></div><div class="tile__text"><h3>Tes favoris en un seul .zip</h3><p>Un clic, et toutes tes images préférées partent dans un seul fichier.</p></div></li>
+      <li class="tile tile--third" data-tile="7"><div class="tile__media" style="--pos:72% 18%;--zoom:1.6"><picture><source type="image/webp" srcset="assets/shot-sheet.webp 1600w, assets/shot-sheet@2x.webp 2880w" sizes="(min-width: 900px) 380px, 100vw"><img src="assets/shot-sheet.jpg" width="1600" height="1000" alt="La planche d'autocollants prête à imprimer" loading="lazy" decoding="async"></picture></div><div class="tile__text"><h3>Planche d'autocollants</h3><p>Choisis tes images, la planche sort en PDF prêt à imprimer.</p></div></li>
+      <li class="tile tile--band" data-tile="8"><span class="tile__icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></span><div class="tile__text"><h3>Rien ne se perd</h3><p>Si le studio s'arrête en pleine génération, tes images sont récupérées au prochain lancement.</p></div></li>
+  </ul>
+</section>
+
+<section class="spot" id="whiteboard" aria-labelledby="wb-title" data-reveal>
+  <div class="wrap spot__inner">
+    <div class="spot__text">
+      <p class="eyebrow">Tableau blanc</p>
+      <h2 class="h2" id="wb-title">Relie tes idées, regarde-les prendre forme</h2>
+      <p>Pose tes images sur un tableau sans fin, relie-les à une bulle de texte et lance. Chaque résultat peut repartir dans une nouvelle retouche.</p>
+    </div>
+    <figure class="window window--spot" data-window><picture><source type="image/webp" srcset="assets/shot-whiteboard.webp 1600w, assets/shot-whiteboard@2x.webp 2880w" sizes="(min-width: 1180px) 760px, 100vw"><img src="assets/shot-whiteboard.jpg" width="1600" height="1000" alt="Le tableau blanc : des images reliées à une bulle de texte" loading="lazy" decoding="async"></picture></figure>
+  </div>
+</section>
+
+<section class="wrap section" id="video" aria-labelledby="video-title" data-reveal>
+  <p class="eyebrow">Vidéo</p>
+  <h2 class="h2" id="video-title">Le voir en action</h2>
+  <figure class="window window--video">
+    <video controls muted loop playsinline preload="none" aria-labelledby="video-title" poster="assets/poster-fr.jpg" width="1920" height="1080">
+      <source src="assets/promo-fr.webm" type="video/webm">
+      <source src="assets/promo-fr.mp4" type="video/mp4">
+      <track kind="captions" src="assets/promo-fr.vtt" srclang="fr" label="Français" default>
+    </video>
+  </figure>
+  <details class="transcript"><summary>Lire la transcription</summary><p>GPT Image Studio. Un studio d’images sur ton abonnement ChatGPT, sur ton ordinateur · sans clé d’API. [Le logo de GPT Image Studio, une tasse fumante en pixels, apparaît sur fond noir. (L’interface de l’app est en anglais.)]</p><p>Glisse une image en référence. (jusqu’à 6, depuis la galerie ou le Finder) [La galerie de l’app est ouverte. La photo d’une théière blanche à fleurs bleues glisse depuis la galerie jusqu’à la barre de saisie, qui affiche « Drop to use as reference ».]</p><p>Dis ce qu’il faut changer. [Zoom sur la barre de saisie : la théière y est en vignette, la phrase « Same teapot, in a sage green glaze » se tape.]</p><p>GPT Image la dessine. (accéléré · environ 90 s en vrai) [Clic sur le bouton d’envoi. Une case « Queued » apparaît en tête de galerie pendant que GPT Image travaille (attente accélérée).]</p><p>Elle arrive dans ta galerie. [La nouvelle image arrive en premier dans la galerie : la même théière, émaillée vert sauge, entourée en orange.]</p><p>Sur le tableau blanc, relie et enchaîne. (une image → un prompt → une nouvelle image) [Le tableau blanc s’ouvre. La théière verte est ajoutée depuis la galerie, à côté d’un bloc Prompt. Un lien la relie au prompt, puis « Turn this teapot into a cute sticker with a thick white border » se tape. Clic sur Generate : après l’attente accélérée, un autocollant de la théière apparaît à droite, relié au prompt.]</p><p>Mets tes préférées en favori. [Retour à la galerie : un clic sur l’étoile de quatre images (l’autocollant théière, la théière verte, le citron, le chat).]</p><p>Toutes d’un coup, en un .zip. [La recherche s’ouvre, le filtre Favorites ne garde que ces quatre images. Clic sur Download : elles partent en un seul fichier .zip.]</p><p>Une planche d’autocollants, en PDF à imprimer. [Les favoris passent sur la planche d’autocollants, une page A4 blanche. Clic sur Export PDF : « Preparing », « Saving PDF », puis l’app confirme que le PDF est dans les téléchargements.]</p><p>GPT Image Studio. Un studio d’images sur ton abonnement ChatGPT. connected-mate.github.io/gptimage-studio — Gratuit · open source · ton abonnement ChatGPT [Écran de fin : le logo, le nom, l’adresse du site.]</p></details>
+</section>
+<section class="wrap section" id="gptimage" aria-labelledby="companion-title" data-reveal>
+  <div class="duo">
+    <div class="duo__text">
+      <p class="eyebrow">Duo</p>
+      <h2 class="h2" id="companion-title">Encore mieux avec gptimage</h2>
+      <p>Chacun marche seul. Ensemble, le studio affiche les images faites par Claude Code, et Claude Code peut réutiliser celles faites dans le studio.</p>
+      <a class="link" href="https://github.com/Connected-Mate/gptimage" rel="noopener">Découvrir gptimage <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="duo__visual" data-sync aria-hidden="true">
+      <div class="duo__tile duo__tile--studio"><img src="assets/icon-192.png" alt="" width="56" height="56" loading="lazy"><strong>GPT Image Studio</strong><span>ton studio</span></div>
+      <div class="duo__link"><span class="duo__wire"></span><span class="duo__hub"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg><code>~/.gptimage/</code><small>historique partagé</small></span><span class="duo__wire"></span></div>
+      <div class="duo__tile duo__tile--gptimage"><picture><source type="image/webp" srcset="assets/gptimage-mascot.webp"><img src="assets/gptimage-mascot.png" alt="" width="56" height="56" loading="lazy"></picture><strong>gptimage</strong><span>pour Claude Code</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" id="origin" aria-labelledby="origin-title" data-reveal>
+  <div class="origin">
+    <div class="origin__head">
+      <p class="eyebrow">D'où il vient</p>
+      <h2 class="h2" id="origin-title">Merci à HEISS UI</h2>
+      <p>Ce studio est né de HEISS UI de Leander de Buhr, lui-même parti de J-AI Studio de Jasper, tous deux sous licence MIT. Merci à eux.</p>
+    </div>
+    <ol class="lineage" role="list">
+      <li><a href="https://github.com/jasperdevs/J-AI-Studio" rel="noopener"><strong>J-AI Studio</strong><span>par Jasper</span></a></li>
+      <li><a href="https://github.com/tristmeister/HEISS-UI" rel="noopener"><strong>HEISS UI</strong><span>par Leander de Buhr</span></a></li>
+      <li aria-current="true"><span class="lineage__here"><strong>GPT Image Studio</strong><span>licence MIT</span></span></li>
+    </ol>
+    <div class="ledger">
+      <div class="ledger__col ledger__col--kept"><h3>Gardé</h3><ul role="list"><li>L'interface</li><li>La galerie</li><li>Le coffre privé Hidden</li><li>Le gestionnaire de références</li></ul></div>
+      <div class="ledger__col ledger__col--swap"><h3>Remplacé</h3><ul role="list"><li>ComfyUI → GPT Image</li></ul></div>
+      <div class="ledger__col ledger__col--added"><h3>Ajouté</h3><ul role="list"><li>Le tableau blanc</li><li>La récupération des images</li><li>L'export des favoris</li><li>La planche d'autocollants</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" id="honesty" aria-labelledby="honesty-title" data-reveal>
+  <div class="honest">
+    <span class="honest__icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="M12 8v5M12 16.5v.01"/></svg></span>
+    <div>
+      <p class="eyebrow">À savoir</p>
+      <h2 class="h3" id="honesty-title">En toute franchise</h2>
+      <p>Projet indépendant, sans lien avec OpenAI. La connexion avec ChatGPT est prévue pour Codex : garde le studio pour toi, sur ton ordinateur. Les limites de ton forfait ChatGPT s'appliquent.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" aria-label="Open source · Offre-moi un café" data-reveal>
+  <div class="pair">
+    <div class="pair__item" id="source">
+      <h2 class="h3">Open source <span class="tag">MIT</span></h2>
+      <p>Le code est public, sous licence MIT. Lis-le, réutilise-le, propose des améliorations.</p>
+      <a class="btn btn--ghost" href="https://github.com/Connected-Mate/gptimage-studio" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2 0-.3-.5-1.5.2-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.6 18.3 5 18.3 5c.7 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg><span>Voir le code sur GitHub</span></a>
+    </div>
+    <div class="pair__item pair__item--coffee" id="coffee">
+      <span class="coffee__icon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9Z"/><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/></svg></span>
+      <h2 class="h3">Offre-moi un café</h2>
+      <p>GPT Image Studio est gratuit et le restera : pas d'abonnement, pas de version « pro ». S'il te rend service, un café me fait plaisir et m'aide à continuer.</p>
+      <a class="btn btn--ember" href="https://revolut.me/alexcormeraie" rel="noopener" data-coffee>Offrir un café</a>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section faq" id="faq" aria-labelledby="faq-title" data-reveal>
+  <h2 class="h2" id="faq-title">Questions fréquentes</h2>
+  <div class="faq__list">
+    <details class="qa"><summary>C'est gratuit ?</summary><p>Oui. Le studio est gratuit et open source. Il utilise ton abonnement ChatGPT, donc les limites de ton forfait s'appliquent.</p></details>
+    <details class="qa"><summary>Il me faut une clé d'API ?</summary><p>Non. Tu te connectes une fois avec ton compte ChatGPT, et c'est tout.</p></details>
+    <details class="qa"><summary>C'est un outil officiel d'OpenAI ?</summary><p>Non. C'est un projet indépendant, sans lien avec OpenAI. La connexion avec ChatGPT est prévue pour Codex : garde-le pour un usage perso, sur ton ordinateur.</p></details>
+    <details class="qa"><summary>Où sont mes images ?</summary><p>Sur ton ordinateur, dans Images › HEISS › gptimage. Rien n'est stocké ailleurs.</p></details>
+    <details class="qa"><summary>Sur quel ordinateur ça marche ?</summary><p>Mac, Windows ou Linux, avec Node.js 20.9 ou plus récent. Pas besoin de carte graphique.</p></details>
+    <details class="qa"><summary>D'où vient ce studio ?</summary><p>Il part de HEISS UI, créé par Leander de Buhr, lui-même issu de J-AI Studio de Jasper. Les deux sont sous licence MIT : merci à eux pour ce beau travail.</p></details>
+    <details class="qa"><summary>Ça marche avec gptimage ?</summary><p>Oui, chacun marche seul. Ensemble, le studio affiche les images faites par Claude Code, et Claude Code peut réutiliser celles faites dans le studio.</p></details>
+    <details class="qa"><summary>Comment le désinstaller ?</summary><p>Arrête le studio, puis supprime son dossier. Tes images restent dans Images.</p></details>
+  </div>
+</section>
+</main>
+<footer class="wrap foot">
+  <a class="mark" href="./"><img src="assets/icon-192.png" alt="" width="32" height="32" loading="lazy"><span>GPT Image Studio</span></a>
+  <nav aria-label="Liens utiles"><a href="https://github.com/Connected-Mate/gptimage-studio/releases" rel="noopener">Versions</a><a href="https://github.com/Connected-Mate/gptimage-studio/issues" rel="noopener">Signaler un souci</a><a href="https://github.com/Connected-Mate/gptimage-studio" rel="noopener">Code source</a><a href="https://revolut.me/alexcormeraie" rel="noopener">Offrir un café</a><a href="https://x.com/AlexCormeraie" rel="noopener">@AlexCormeraie sur X</a><a href="en/" data-lang="en" data-lang-key="gptimage-studio-lang" hreflang="en" lang="en">English version</a><a href="https://connectedmate.com/fr/mentions-legales/">Mentions légales</a></nav>
+  <p>© 2026 Connected Mate. Fait à Paris.</p>
+</footer>
+<nav class="capsule" aria-label="Navigation rapide">
+  <a href="#features">Fonctions</a>
+  <a href="#faq">Questions</a>
+  <a class="btn btn--go" href="#agent">Installer</a>
+</nav>
+<script src="site.js" defer></script>
+<script src="motion.js" defer></script>
+</body>
+</html>

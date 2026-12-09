@@ -1,0 +1,23 @@
+# GPT Image Studio
+
+> Free, open-source (MIT) local image studio that generates images with GPT Image through your ChatGPT subscription, via the Codex CLI. No API key, no GPU. Unofficial, not affiliated with OpenAI.
+
+GPT Image Studio runs on your own computer (macOS, Windows, Linux) as a Node.js app in the browser at http://localhost:8799. Images are saved locally in ~/Pictures/HEISS/gptimage. The ChatGPT plan's rate limits apply. Built from HEISS UI by Leander de Buhr (MIT), itself based on J-AI Studio by Jasper (MIT).
+
+Requirements: Node.js 20.9+, Codex CLI signed in with `codex login`.
+Install: `git clone https://github.com/Connected-Mate/gptimage-studio && cd gptimage-studio && npm install && npm start`
+
+Features: prompt bar; gallery with search and favourites; up to 6 reference images; whiteboard (infinite canvas linking images to prompt nodes, chaining edits); favourites downloaded as one .zip; print-ready sticker sheet PDF; images recovered if the app stops mid-run.
+
+## Pages
+- [Site (French)](https://connected-mate.github.io/gptimage-studio/)
+- [Site (English)](https://connected-mate.github.io/gptimage-studio/en/)
+- [Source code](https://github.com/Connected-Mate/gptimage-studio)
+
+## Related
+- [gptimage](https://github.com/Connected-Mate/gptimage): gives Claude Code or any agent image generation with the same ChatGPT sign-in. Each works alone. Together, the studio shows images Claude Code made, and Claude Code can reuse images made in the studio (shared history in ~/.gptimage/).
+- [HEISS UI](https://github.com/tristmeister/HEISS-UI) — the project this studio is built from.
+- [J-AI Studio](https://github.com/jasperdevs/J-AI-Studio) — the original project behind HEISS UI.
+
+## Optional
+- [Author: Connected Mate](https://connectedmate.com)

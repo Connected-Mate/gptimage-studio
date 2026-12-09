@@ -1,0 +1,51 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:02.800
+GPT Image Studio. Un studio d’images sur ton abonnement ChatGPT, sur ton ordinateur · sans clé d’API.
+[Le logo de GPT Image Studio, une tasse fumante en pixels, apparaît sur fond noir. (L’interface de l’app est en anglais.)]
+
+2
+00:00:02.900 --> 00:00:05.600
+Glisse une image en référence. (jusqu’à 6, depuis la galerie ou le Finder)
+[La galerie de l’app est ouverte. La photo d’une théière blanche à fleurs bleues glisse depuis la galerie jusqu’à la barre de saisie, qui affiche « Drop to use as reference ».]
+
+3
+00:00:05.600 --> 00:00:08.600
+Dis ce qu’il faut changer.
+[Zoom sur la barre de saisie : la théière y est en vignette, la phrase « Same teapot, in a sage green glaze » se tape.]
+
+4
+00:00:08.600 --> 00:00:11.000
+GPT Image la dessine. (accéléré · environ 90 s en vrai)
+[Clic sur le bouton d’envoi. Une case « Queued » apparaît en tête de galerie pendant que GPT Image travaille (attente accélérée).]
+
+5
+00:00:11.000 --> 00:00:13.400
+Elle arrive dans ta galerie.
+[La nouvelle image arrive en premier dans la galerie : la même théière, émaillée vert sauge, entourée en orange.]
+
+6
+00:00:13.400 --> 00:00:23.400
+Sur le tableau blanc, relie et enchaîne. (une image → un prompt → une nouvelle image)
+[Le tableau blanc s’ouvre. La théière verte est ajoutée depuis la galerie, à côté d’un bloc Prompt. Un lien la relie au prompt, puis « Turn this teapot into a cute sticker with a thick white border » se tape. Clic sur Generate : après l’attente accélérée, un autocollant de la théière apparaît à droite, relié au prompt.]
+
+7
+00:00:23.400 --> 00:00:25.800
+Mets tes préférées en favori.
+[Retour à la galerie : un clic sur l’étoile de quatre images (l’autocollant théière, la théière verte, le citron, le chat).]
+
+8
+00:00:25.800 --> 00:00:27.800
+Toutes d’un coup, en un .zip.
+[La recherche s’ouvre, le filtre Favorites ne garde que ces quatre images. Clic sur Download : elles partent en un seul fichier .zip.]
+
+9
+00:00:27.800 --> 00:00:32.600
+Une planche d’autocollants, en PDF à imprimer.
+[Les favoris passent sur la planche d’autocollants, une page A4 blanche. Clic sur Export PDF : « Preparing », « Saving PDF », puis l’app confirme que le PDF est dans les téléchargements.]
+
+10
+00:00:32.600 --> 00:00:36.200
+GPT Image Studio. Un studio d’images sur ton abonnement ChatGPT. connected-mate.github.io/gptimage-studio — Gratuit · open source · ton abonnement ChatGPT
+[Écran de fin : le logo, le nom, l’adresse du site.]

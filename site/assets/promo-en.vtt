@@ -1,0 +1,51 @@
+WEBVTT
+
+1
+00:00:00.300 --> 00:00:02.800
+GPT Image Studio. An image studio on your ChatGPT subscription, on your own computer · no API key.
+[The GPT Image Studio logo, a steaming pixel cup, appears on a black background.]
+
+2
+00:00:02.900 --> 00:00:05.600
+Drop a picture in as a reference. (up to 6, from the gallery or Finder)
+[The app’s gallery is open. A photo of a white teapot with blue flowers is dragged from the gallery onto the prompt bar, which shows “Drop to use as reference”.]
+
+3
+00:00:05.600 --> 00:00:08.600
+Say what to change.
+[Zoom on the prompt bar: the teapot sits there as a thumbnail, and “Same teapot, in a sage green glaze” is typed.]
+
+4
+00:00:08.600 --> 00:00:11.000
+GPT Image draws it. (sped up · about 90 s in real time)
+[A click on the send button. A “Queued” tile appears first in the gallery while GPT Image works (the wait is sped up).]
+
+5
+00:00:11.000 --> 00:00:13.400
+It lands in your gallery.
+[The new image lands first in the gallery: the same teapot, in a sage green glaze, outlined in orange.]
+
+6
+00:00:13.400 --> 00:00:23.400
+On the whiteboard, link and chain. (an image → a prompt → a new image)
+[The whiteboard opens. The green teapot is added from the gallery, next to a Prompt block. A link joins it to the prompt, then “Turn this teapot into a cute sticker with a thick white border” is typed. A click on Generate: after the sped-up wait, a sticker of the teapot appears on the right, linked to the prompt.]
+
+7
+00:00:23.400 --> 00:00:25.800
+Star the ones you love.
+[Back in the gallery: a click on the star of four images (the teapot sticker, the green teapot, the lemon, the cat).]
+
+8
+00:00:25.800 --> 00:00:27.800
+All of them at once, in one .zip.
+[Search opens, the Favorites filter keeps just those four. A click on Download: they leave as one .zip file.]
+
+9
+00:00:27.800 --> 00:00:32.600
+A sticker sheet, as a print-ready PDF.
+[The favourites go onto the sticker sheet, a white A4 page. A click on Export PDF: “Preparing”, “Saving PDF”, then the app confirms the PDF is in the downloads.]
+
+10
+00:00:32.600 --> 00:00:36.200
+GPT Image Studio. An image studio on your ChatGPT subscription. connected-mate.github.io/gptimage-studio — Free · open source · your ChatGPT subscription
+[End card: the logo, the name, the site address.]

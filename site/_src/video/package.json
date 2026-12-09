@@ -1,0 +1,17 @@
+{
+  "name": "gptimage-studio-promo-video",
+  "private": true,
+  "type": "module",
+  "description": "Silent presentation film for GPT Image Studio: real screen recordings of the app (Playwright, headless) composed with Skia and encoded with ffmpeg-static.",
+  "scripts": {
+    "make": "node make.mjs",
+    "capture": "node capture.mjs",
+    "render": "node render.mjs",
+    "shots": "node shots.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.0.10",
+    "ffmpeg-static": "^5.3.0",
+    "playwright-core": "1.65.2"
+  }
+}

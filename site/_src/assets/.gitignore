@@ -1,0 +1,6 @@
+# Big masters stay local: the site uses the copies in site/assets.
+*.png
+!icon-512.png
+*.jpg
+promo-*.mp4
+promo-*.webm

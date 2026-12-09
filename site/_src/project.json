@@ -1,0 +1,413 @@
+{
+  "slug": "gptimage-studio",
+  "name": "GPT Image Studio",
+  "default_lang": "fr",
+  "level": 2,
+  "theme": {
+    "accent": "#ff9a52",
+    "accent_ink": "#0a0a0a",
+    "bg": "#faf9f7",
+    "ink": "#141414",
+    "bg_dark": "#0a0a0a",
+    "ink_dark": "#f4f4f4"
+  },
+  "tagline": {
+    "fr": "ton studio GPT Image, sur ton ordinateur",
+    "en": "your GPT Image studio, on your own computer"
+  },
+  "headline": {
+    "fr": "Un studio d'images sur ton abonnement ChatGPT",
+    "en": "An image studio on your ChatGPT subscription"
+  },
+  "lede": {
+    "fr": "Écris, glisse des références, relie tes idées sur un tableau blanc. GPT Image dessine, sans clé d'API, et tout reste rangé chez toi.",
+    "en": "Write, drop in references, link ideas on a whiteboard. GPT Image draws, with no API key, and everything stays on your machine."
+  },
+  "description": {
+    "fr": "Studio d'images local et gratuit pour GPT Image via ton abonnement ChatGPT : galerie, références, tableau blanc, autocollants. Open source.",
+    "en": "Free local image studio for GPT Image on your ChatGPT plan: gallery, references, whiteboard, sticker sheets. Open source, no API key."
+  },
+  "badge": {
+    "fr": "Gratuit · open source · sans clé d'API",
+    "en": "Free · open source · no API key"
+  },
+  "platform": {
+    "fr": "macOS, Windows ou Linux · Node.js 20.9+ · Codex connecté à ChatGPT",
+    "en": "macOS, Windows or Linux · Node.js 20.9+ · Codex signed in to ChatGPT"
+  },
+  "app_category": "DesignApplication",
+  "source": "open",
+  "license": "MIT",
+  "source_repo": "https://github.com/Connected-Mate/gptimage-studio",
+  "price": {
+    "model": "free"
+  },
+  "coffee": {
+    "enabled": true,
+    "url": "https://revolut.me/alexcormeraie"
+  },
+  "download": {
+    "type": "command",
+    "url": "https://github.com/Connected-Mate/gptimage-studio",
+    "repo": "Connected-Mate/gptimage-studio"
+  },
+  "install_command": "git clone https://github.com/Connected-Mate/gptimage-studio && cd gptimage-studio && npm install && npm start",
+  "hero_image": {
+    "src": "assets/shot-gallery.png",
+    "width": 1440,
+    "height": 900,
+    "alt": {
+      "fr": "La galerie de GPT Image Studio avec des images générées et la barre de saisie",
+      "en": "The GPT Image Studio gallery with generated images and the prompt bar"
+    }
+  },
+  "og_image": {
+    "fr": "assets/og.jpg",
+    "en": "assets/og-en.jpg",
+    "alt": {
+      "fr": "GPT Image Studio, ton studio d'images sur ton abonnement ChatGPT",
+      "en": "GPT Image Studio, your image studio on your ChatGPT subscription"
+    }
+  },
+  "icon": "assets/icon-512.png",
+  "features": [
+    {
+      "title": {
+        "fr": "Toutes tes images, rangées",
+        "en": "All your images, in one place"
+      },
+      "text": {
+        "fr": "Une galerie qui garde chaque image. Cherche par mot, mets tes préférées en favori.",
+        "en": "A gallery that keeps every image. Search by word, star the ones you love."
+      }
+    },
+    {
+      "title": {
+        "fr": "Jusqu'à 6 références",
+        "en": "Up to 6 references"
+      },
+      "text": {
+        "fr": "Glisse des images depuis le Finder ou ta galerie : GPT Image s'en inspire pour la suivante.",
+        "en": "Drag images in from Finder or your gallery, and GPT Image builds the next one from them."
+      }
+    },
+    {
+      "title": {
+        "fr": "Reprends une image en un clic",
+        "en": "Pick up any image in one click"
+      },
+      "text": {
+        "fr": "Chaque image garde son prompt et ses références. Un clic, et tout revient dans la barre pour repartir de là.",
+        "en": "Every image keeps its prompt and references. One click puts them back in the bar, ready to build on."
+      }
+    },
+    {
+      "title": {
+        "fr": "Des retouches toutes prêtes",
+        "en": "Ready-made edits"
+      },
+      "text": {
+        "fr": "Avec une référence : agrandir, changer un seul détail, nouveau style, nouveau fond, nouvelle pose, photo produit, variantes.",
+        "en": "With a reference: upscale, change just one thing, new style, new background, new pose, product shot, variations."
+      }
+    },
+    {
+      "title": {
+        "fr": "Un tableau blanc pour tes idées",
+        "en": "A whiteboard for your ideas"
+      },
+      "text": {
+        "fr": "Relie des images à des bulles de texte, lance la génération, puis enchaîne les retouches.",
+        "en": "Link images to prompt bubbles, generate, then keep editing from each result."
+      }
+    },
+    {
+      "title": {
+        "fr": "Tes favoris en un seul .zip",
+        "en": "Your favourites in one .zip"
+      },
+      "text": {
+        "fr": "Un clic, et toutes tes images préférées partent dans un seul fichier.",
+        "en": "One click and every favourite lands in a single file."
+      }
+    },
+    {
+      "title": {
+        "fr": "Planche d'autocollants",
+        "en": "Sticker sheets"
+      },
+      "text": {
+        "fr": "Choisis tes images, la planche sort en PDF prêt à imprimer.",
+        "en": "Pick your images and get a print-ready PDF sheet."
+      }
+    },
+    {
+      "title": {
+        "fr": "Rien ne se perd",
+        "en": "Nothing gets lost"
+      },
+      "text": {
+        "fr": "Si le studio s'arrête en pleine génération, tes images sont récupérées au prochain lancement.",
+        "en": "If the studio stops mid-run, your images are recovered the next time it starts."
+      }
+    }
+  ],
+  "screenshots": [],
+  "video": {},
+  "agent_setup": {
+    "prompt": {
+      "fr": "Installe GPT Image Studio pour moi en suivant ce guide : https://github.com/Connected-Mate/gptimage-studio/blob/main/AGENT-SETUP.md\nPars du dossier où tu travailles : regarde d'abord s'il y a déjà une copie de gptimage-studio, ou l'outil gptimage déjà installé. S'il y a une copie du studio, lance-la ou mets-la à jour sans toucher à son code. S'il n'y en a pas, dis-le-moi et propose de l'installer ici.\nParle-moi simplement, sans jargon, et demande-moi avant toute action sensible (installer un logiciel, me connecter, supprimer quelque chose).\nPour finir, ouvre le studio dans mon navigateur et fais une image de test pour me montrer que tout marche.",
+      "en": "Set up GPT Image Studio for me by following this guide: https://github.com/Connected-Mate/gptimage-studio/blob/main/AGENT-SETUP.md\nStart from the folder you're working in: first check whether there's already a copy of gptimage-studio here, or the gptimage tool already set up. If there's a studio copy, start it or update it without changing its code. If there isn't one, tell me and offer to install it here.\nTalk to me in plain words, no jargon, and ask me before anything sensitive (installing software, signing in, deleting something).\nTo finish, open the studio in my browser and make one test image to show me it works."
+    }
+  },
+  "sea": {
+    "keywords": {
+      "fr": [
+        "gpt image",
+        "gpt image studio",
+        "générateur d'images chatgpt",
+        "gpt image sans clé api",
+        "studio gpt image local",
+        "gpt image 2 interface",
+        "générer des images avec son abonnement chatgpt",
+        "créer des images avec chatgpt sur mac",
+        "génération d'images codex",
+        "gpt image open source",
+        "tableau blanc génération d'images ia",
+        "planche d'autocollants ia pdf"
+      ],
+      "en": [
+        "gpt image",
+        "gpt image studio",
+        "gpt image without api key",
+        "chatgpt image generator app",
+        "local gpt image ui",
+        "gpt-image-2 desktop app",
+        "generate images with chatgpt subscription",
+        "codex image generation",
+        "open source gpt image ui",
+        "ai image whiteboard",
+        "ai sticker sheet pdf",
+        "local ai image gallery"
+      ]
+    },
+    "negative_keywords": {
+      "fr": [
+        "en ligne",
+        "sans inscription",
+        "illimité",
+        "apk",
+        "android",
+        "iphone",
+        "crack",
+        "prix api",
+        "midjourney",
+        "stable diffusion",
+        "emploi",
+        "formation"
+      ],
+      "en": [
+        "online",
+        "no sign up",
+        "unlimited",
+        "apk",
+        "android",
+        "iphone",
+        "crack",
+        "api pricing",
+        "midjourney",
+        "stable diffusion",
+        "jobs",
+        "course"
+      ]
+    },
+    "headlines": {
+      "fr": [
+        "GPT Image Studio",
+        "Studio GPT Image gratuit",
+        "Sans clé d'API",
+        "Sur ton abonnement ChatGPT",
+        "Open source, licence MIT",
+        "Un tableau blanc pour créer",
+        "Jusqu'à 6 images de référence",
+        "Tes images restent chez toi",
+        "Planche d'autocollants en PDF",
+        "Mac, Windows et Linux"
+      ],
+      "en": [
+        "GPT Image Studio",
+        "Free GPT Image studio",
+        "No API key needed",
+        "Uses your ChatGPT plan",
+        "Open source, MIT licence",
+        "A whiteboard for your ideas",
+        "Up to 6 reference images",
+        "Your images stay local",
+        "Sticker sheets as print PDF",
+        "Mac, Windows and Linux"
+      ]
+    },
+    "descriptions": {
+      "fr": [
+        "Studio d'images local et gratuit pour GPT Image, via ton abonnement ChatGPT.",
+        "Pas de clé d'API : l'app passe par Codex connecté à ton compte ChatGPT.",
+        "Galerie, références, tableau blanc et planche d'autocollants. Open source.",
+        "Tes images sont rangées sur ton ordinateur. Projet non officiel, gratuit."
+      ],
+      "en": [
+        "Free local image studio for GPT Image, through your ChatGPT subscription.",
+        "No API key: the app goes through Codex signed in to your ChatGPT account.",
+        "Gallery, references, whiteboard and sticker sheets. Free and open source.",
+        "Your images are saved on your own computer. Unofficial, free project."
+      ]
+    }
+  },
+  "legal_url": {
+    "fr": "https://connectedmate.com/fr/mentions-legales/",
+    "en": "https://connectedmate.com/en/legal/"
+  },
+  "privacy_url": null,
+  "steps": [
+    {
+      "fr": "Copie le prompt d'installation",
+      "en": "Copy the setup prompt"
+    },
+    {
+      "fr": "Colle-le dans ton agent de code",
+      "en": "Paste it into your coding agent"
+    },
+    {
+      "fr": "Il installe, vérifie ta connexion ChatGPT et ouvre le studio",
+      "en": "It installs, checks your ChatGPT sign-in and opens the studio"
+    }
+  ],
+  "faq": [
+    {
+      "q": {
+        "fr": "C'est gratuit ?",
+        "en": "Is it free?"
+      },
+      "a": {
+        "fr": "Oui. Le studio est gratuit et open source. Il utilise ton abonnement ChatGPT, donc les limites de ton forfait s'appliquent.",
+        "en": "Yes. The studio is free and open source. It runs on your ChatGPT plan, so your plan's limits apply."
+      }
+    },
+    {
+      "q": {
+        "fr": "Il me faut une clé d'API ?",
+        "en": "Do I need an API key?"
+      },
+      "a": {
+        "fr": "Non. Tu te connectes une fois avec ton compte ChatGPT, et c'est tout.",
+        "en": "No. You sign in once with your ChatGPT account, and that's it."
+      }
+    },
+    {
+      "q": {
+        "fr": "C'est un outil officiel d'OpenAI ?",
+        "en": "Is it an official OpenAI tool?"
+      },
+      "a": {
+        "fr": "Non. C'est un projet indépendant, sans lien avec OpenAI. La connexion avec ChatGPT est prévue pour Codex : garde-le pour un usage perso, sur ton ordinateur.",
+        "en": "No. It's an independent project, not affiliated with OpenAI. Sign-in with ChatGPT is meant for Codex, so keep the studio for personal use, on your own computer."
+      }
+    },
+    {
+      "q": {
+        "fr": "Où sont mes images ?",
+        "en": "Where are my images?"
+      },
+      "a": {
+        "fr": "Sur ton ordinateur, dans Images › HEISS › gptimage. Rien n'est stocké ailleurs.",
+        "en": "On your computer, in Pictures › HEISS › gptimage. Nothing is stored anywhere else."
+      }
+    },
+    {
+      "q": {
+        "fr": "Sur quel ordinateur ça marche ?",
+        "en": "What computer do I need?"
+      },
+      "a": {
+        "fr": "Mac, Windows ou Linux, avec Node.js 20.9 ou plus récent. Pas besoin de carte graphique.",
+        "en": "Mac, Windows or Linux, with Node.js 20.9 or newer. No graphics card needed."
+      }
+    },
+    {
+      "q": {
+        "fr": "D'où vient ce studio ?",
+        "en": "Where does it come from?"
+      },
+      "a": {
+        "fr": "Il part de HEISS UI, créé par Leander de Buhr, lui-même issu de J-AI Studio de Jasper. Les deux sont sous licence MIT : merci à eux pour ce beau travail.",
+        "en": "It grew out of HEISS UI by Leander de Buhr, itself built on J-AI Studio by Jasper. Both are MIT-licensed, and all credit to them for the groundwork."
+      }
+    },
+    {
+      "q": {
+        "fr": "Ça marche avec gptimage ?",
+        "en": "Does it work with gptimage?"
+      },
+      "a": {
+        "fr": "Oui, chacun marche seul. Ensemble, le studio affiche les images faites par Claude Code, et Claude Code peut réutiliser celles faites dans le studio.",
+        "en": "Yes, and each works on its own. Together, the studio shows the images Claude Code made, and Claude Code can reuse the ones made in the studio."
+      }
+    },
+    {
+      "q": {
+        "fr": "Comment le désinstaller ?",
+        "en": "How do I uninstall it?"
+      },
+      "a": {
+        "fr": "Arrête le studio, puis supprime son dossier. Tes images restent dans Images.",
+        "en": "Stop the studio, then delete its folder. Your images stay in Pictures."
+      }
+    }
+  ],
+  "footer_note": {
+    "fr": "Fait à Paris.",
+    "en": "Made in Paris."
+  },
+  "links": {
+    "x": "https://x.com/AlexCormeraie",
+    "email": null
+  },
+  "extra": {
+    "origin_title": {
+      "fr": "Merci à HEISS UI",
+      "en": "Built on HEISS UI"
+    },
+    "origin_text": {
+      "fr": "Ce studio est né de HEISS UI de Leander de Buhr, lui-même parti de J-AI Studio de Jasper, tous deux sous licence MIT. On a gardé leur interface, la galerie, le coffre privé Hidden et le gestionnaire de références. ComfyUI a laissé la place à GPT Image, et on a ajouté le tableau blanc, la récupération des images, l'export des favoris et la planche d'autocollants.",
+      "en": "This studio grew out of HEISS UI by Leander de Buhr, itself built on J-AI Studio by Jasper, both MIT-licensed. Their interface, gallery, Hidden vault and reference manager are still here. ComfyUI made way for GPT Image, and we added the whiteboard, image recovery, favourites export and sticker sheets."
+    },
+    "companion_title": {
+      "fr": "Encore mieux avec gptimage",
+      "en": "Even better with gptimage"
+    },
+    "companion_text": {
+      "fr": "Chacun marche seul. Ensemble, le studio affiche les images faites par Claude Code, et Claude Code peut réutiliser celles faites dans le studio.",
+      "en": "Each works on its own. Together, the studio shows the images Claude Code made, and Claude Code can reuse the ones made in the studio."
+    },
+    "honesty_title": {
+      "fr": "En toute franchise",
+      "en": "Straight talk"
+    },
+    "honesty_text": {
+      "fr": "Projet indépendant, sans lien avec OpenAI. La connexion avec ChatGPT est prévue pour Codex : garde le studio pour toi, sur ton ordinateur. Les limites de ton forfait ChatGPT s'appliquent.",
+      "en": "An independent project, not affiliated with OpenAI. Sign-in with ChatGPT is meant for Codex, so keep the studio personal, on your own computer. Your ChatGPT plan's limits apply."
+    },
+    "whiteboard_title": {
+      "fr": "Relie tes idées, regarde-les prendre forme",
+      "en": "Link your ideas, watch them take shape"
+    },
+    "whiteboard_text": {
+      "fr": "Pose tes images sur un tableau sans fin, relie-les à une bulle de texte et lance. Chaque résultat peut repartir dans une nouvelle retouche.",
+      "en": "Lay your images on an endless board, link them to a prompt bubble and go. Every result can feed the next edit."
+    },
+    "hero_note": {
+      "fr": "Gratuit, sans clé d'API : ton abonnement ChatGPT suffit.",
+      "en": "Free, no API key: your ChatGPT plan is all it takes."
+    }
+  },
+  "video_pending": true
+}
