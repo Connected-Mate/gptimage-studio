@@ -12,7 +12,7 @@
 // check, so an old Node gets this far.
 const [nodeMajor, nodeMinor] = process.versions.node.split(".").map(Number);
 if (nodeMajor < 20 || (nodeMajor === 20 && nodeMinor < 9)) {
-  console.log(`\n  HEISS UI needs Node.js 20.9 or newer (22 LTS recommended); this is ${process.versions.node}. Get it from https://nodejs.org\n`);
+  console.log(`\n  GPT Image Studio needs Node.js 20.9 or newer (22 LTS recommended); this is ${process.versions.node}. Get it from https://nodejs.org\n`);
   process.exit(1);
 }
 

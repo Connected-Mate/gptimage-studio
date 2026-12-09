@@ -1065,7 +1065,7 @@ export function SettingsDialog({ view, open, section, onSectionChange, onClose, 
           <>
             <section className="about-hero">
               <HeatMark className="about-mark" />
-              <p className="about-tagline">A local image and video studio for ComfyUI.</p>
+              <p className="about-tagline">A local image studio for GPT Image, on your ChatGPT subscription.</p>
               {/* What staying local means, in numbers: everything made here stays here. */}
               {stats ? (
                 <p className="about-value">
