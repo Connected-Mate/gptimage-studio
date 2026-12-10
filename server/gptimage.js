@@ -137,7 +137,12 @@ export function runAgentImage({ prompt, references = [], width, height, workDir,
     args.push("-");
     let child;
     try {
-      child = spawn(codexBin, args, { stdio: ["pipe", "pipe", "pipe"], env: process.env });
+      // Windows: codex is a .cmd shim, which Node only starts through the shell, so each argument is quoted.
+      const onWindows = process.platform === "win32";
+      const quote = (value) => (/[\s"&|<>^()]/.test(value) ? `"${value.replace(/"/g, '\\"')}"` : value);
+      child = onWindows
+        ? spawn(quote(codexBin), args.map(quote), { stdio: ["pipe", "pipe", "pipe"], env: process.env, shell: true, windowsHide: true })
+        : spawn(codexBin, args, { stdio: ["pipe", "pipe", "pipe"], env: process.env });
     } catch (error) {
       reject(new Error(friendlyError(error.message)));
       return;

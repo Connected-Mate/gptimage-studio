@@ -31,7 +31,10 @@ process.stdin.on("end", () => {
 fs.writeFileSync(path.join(codexHome, "auth.json"), JSON.stringify({ tokens: { present: true } }));
 
 process.env.HEISS_ENGINE = "gptimage";
-process.env.HEISS_CODEX_BIN = fakeCodex;
+// Windows starts the fake through a .cmd shim, like the real codex install.
+const fakeCodexCmd = path.join(temporary, "fake-codex.cmd");
+if (process.platform === "win32") fs.writeFileSync(fakeCodexCmd, `@"${process.execPath}" "${fakeCodex}" %*\r\n`);
+process.env.HEISS_CODEX_BIN = process.platform === "win32" ? fakeCodexCmd : fakeCodex;
 process.env.CODEX_HOME = codexHome;
 process.env.COMFY_OUTPUT_DIR = outputDir;
 process.env.HEISS_DATA_DIR = path.join(temporary, "data");

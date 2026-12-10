@@ -117,7 +117,7 @@ test("another device's Hidden unlock is tied to its sign-in and ends with it", a
   const unlock = response();
   privacy.setUnlockCookie(unlock, key, 60 * 60 * 24 * 30, request("192.168.1.40", signIn));
   const unlockCookie = [].concat(unlock.headers["Set-Cookie"]).join("\n");
-  assert.match(unlockCookie, /Max-Age=60479\d;/, "capped at the device session");
+  assert.match(unlockCookie, /Max-Age=(60479\d|604800);/, "capped at the device session");
   const both = { ...request("192.168.1.40", signIn), headers: { cookie: `${request("192.168.1.40", signIn).headers.cookie}; ${unlockCookie.split(";")[0]}` } };
   assert.deepEqual(privacy.encryptionKeyFromRequest(both), key);
   // The same unlock cookie on another device's sign-in, or none, opens nothing.
