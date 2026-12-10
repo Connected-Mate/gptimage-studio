@@ -71,15 +71,15 @@
 
   /* ---------------------------------------------------------------- 2. Hero visual life
      Over the real screenshot: (a) the gallery tiles develop one by one in the app's
-     cell mosaic, then every few seconds one tile re-develops; (b) a slow ember sweep
+     cell mosaic, then every few seconds one tile re-develops; (b) a slow, quiet sheen
      crosses the prompt bar. Geometry is in % of the screenshot (shot-gallery.png, 16:10). */
   var fig = $('[data-hero-window]') || $('.hero__visual') || $('.hero figure');
   var img = fig && ($('img[src*="shot-gallery"]', fig) || $('img', fig));
   if (fig && img && /shot-gallery/.test(img.getAttribute('src') || '')) {
     var stage = el('div', 'mo-stage');
-    // Tile boxes measured on the 2880×1800 capture: 5 columns, 6 images (5 + 1).
-    var COLS = [0.70, 20.54, 40.33, 60.17, 80.0], TW = 19.26, ROWS = [1.12, 32.8], TH = 30.85;
-    var spots = COLS.map(function (x) { return [x, ROWS[0]]; }).concat([[COLS[0], ROWS[1]]]);
+    // Tile boxes measured on the 2880×1800 capture: 5 columns, 7 images (5 + 2).
+    var COLS = [0.69, 20.56, 40.35, 60.21, 80.0], TW = 19.31, ROWS = [1.11, 32.78], TH = 30.89;
+    var spots = COLS.map(function (x) { return [x, ROWS[0]]; }).concat([[COLS[0], ROWS[1]], [COLS[1], ROWS[1]]]);
     var GRID = 6;
     var tiles = spots.map(function (p, t) {
       var tile = el('div', 'mo-tile');

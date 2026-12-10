@@ -240,9 +240,8 @@ function page(lang) {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#faf9f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0a09" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0a0a">
 <link rel="canonical" href="${url}">
 <link rel="alternate" hreflang="fr" href="${BASE}">
 <link rel="alternate" hreflang="en" href="${BASE}en/">
@@ -306,7 +305,6 @@ ${jsonld(faqLd)}
   </div>
   <p class="fine" data-hero-item>${esc(L(ex.hero_note))}</p>
   <figure class="window window--hero" data-hero-window data-window aria-label="${esc(t.windowLabel)}">
-    <div class="window__bar" aria-hidden="true"><i></i><i></i><i></i><span>localhost:8799</span></div>
     ${picture('shot-gallery', lang, { lazy: false, prio: true }, p)}
   </figure>
 </section>
